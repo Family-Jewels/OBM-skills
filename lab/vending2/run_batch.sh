@@ -54,7 +54,7 @@ if grep -q "FAIL" "$B/smoke/CHECK.md"; then
   say "a smoke check failed: stopping before any seed (see $B/smoke/CHECK.md)"; push "smoke check failed; seeds not started"; rm -f "$PIDF"; exit 1
 fi
 push "smoke checks passed; seeds start"
-stage SEED_BATCH_RUNS=/home/claude/runs/seeds SEED_BATCH_OUT="$REPO/$B"
-python3 -I "$B/evaluate.py" > "$B/EVALUATION.md" 2>&1
-push "seed batch complete; decision rules computed"
-say "batch complete"; rm -f "$PIDF"
+# Held on 2026-11-28: finish obm_v4 seed 1 only, then stop until the slowdown is diagnosed (the other nine are cancelled).
+stage SEED_BATCH_RUNS=/home/claude/runs/seeds SEED_BATCH_OUT="$REPO/$B" SEED_BATCH_ORDER=obm_v4:1
+push "obm_v4 seed 1 filed; batch held for diagnosis"
+say "batch held after obm_v4 seed 1 for diagnosis"; touch /home/claude/runs/HELD; rm -f "$PIDF"
