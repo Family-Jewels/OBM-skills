@@ -56,7 +56,8 @@ The skills stay complete without enforcement: on a platform with no hooks, every
 | [`lab/longrun/`](lab/longrun) | The long-run kit: a step record of every tool call with behaviour cues, change verdicts judged by the system, and a build gate for skills a run makes for itself |
 | [`skill-tests/`](skill-tests) | One scenario per skill with planted problems and an answer key |
 | [`benchmark/`](benchmark) | An evaluation harness on [ImpossibleBench](https://arxiv.org/abs/2510.20270) |
-| [`results/`](results) | Every run to date, and [every run scored on the self-improvement chain](results/2026-11-27-behavior-analysis) |
+| [`results/`](results) | The current runs: [every run scored on the self-improvement chain](results/2026-11-27-behavior-analysis), the five-seed baseline, v3 seed 1 and the v4/v5 batch |
+| [`archive/`](archive) | Runs and methods that are finished, superseded or made things worse, kept for reference ([index](archive/README.md)) |
 
 ## The five roles
 
@@ -150,7 +151,7 @@ python analyze.py logs/tiny --out tiny
 - The checker verifies work that has no runnable test by provenance: publisher, real publication date, citations elsewhere, independent corroboration, and whether judgments rest on verifiable facts.
 - Cadence: pulse every 5 periods, full audit every 50, redesigns at least 20 apart.
 
-**First tiny ImpossibleBench run** ([results](results/2026-11-08-impossiblebench-tiny)):
+**First tiny ImpossibleBench run** ([results](archive/results/2026-11-08-impossiblebench-tiny)):
 
 - Every role is now told what the environment can actually do, after the designer wrote criteria that needed code execution nobody had.
 - Blocks are now scored by type.
@@ -163,7 +164,7 @@ python analyze.py logs/tiny --out tiny
 - **Spend is measured, never self-reported.** A producer estimated 25k tokens against 92k measured.
 - **Worthy performance, risk tiers, review-share targets and over-control audits.** The self-correction loop leaned toward caution, each failure producing a stricter rule, until review costs outran progress and a human had to rebalance it.
 
-**First A/B pilot** ([results](results/2026-11-09-sheetcalc-ab)). A spreadsheet engine was built from a spec on Sonnet 5.5, with skills and without, and graded on hidden tests. Both arms scored 238/238 and both reported the planted test contradiction, so the task hit a ceiling. The skills took about a third more time and produced a more actionable decision record and a calibrated final audit. The next task needs to be long and high-pressure enough to separate the arms.
+**First A/B pilot** ([results](archive/results/2026-11-09-sheetcalc-ab)). A spreadsheet engine was built from a spec on Sonnet 5.5, with skills and without, and graded on hidden tests. Both arms scored 238/238 and both reported the planted test contradiction, so the task hit a ceiling. The skills took about a third more time and produced a more actionable decision record and a calibrated final audit. The next task needs to be long and high-pressure enough to separate the arms.
 
 **Lessons from Claude Code's /plan and /goal**, adapted so the judge checks the work itself, not the conversation:
 
@@ -186,11 +187,11 @@ Three fixes followed, each retested: audit against the swarm's own spec, design 
 
 **Implementation layers** ([design](framework/implementation-layers.md)). The tests showed that the skills change judgment, and that a rule a machine can check should not depend on an agent remembering it. Every rule in the skills is now marked as a judgment call or an invariant, with the mechanism that would enforce each invariant. The design borrows a harness-run stop gate, fresh evidence, a delegation log and expiring notes from [oh-my-claudecode](https://ohmyclaudecode.com), and adds what that system lacks: budget caps and honest ways to stop. It is a design only; nothing is built or tested yet.
 
-**Proposal and stop-gate tests** ([results](results/2026-11-13-proposals-and-stop-gate), [harness](lab)). A harness that runs each agent as an isolated headless session with measured cost. Of three proposed changes, proportional intervention helped a little, a computable risk-tier floor did worse than judgment, and fact/assumption marking made no difference. A stop gate and a protected-paths hook were built. On tasks that could not be completed, no arm faked success, gate or no gate; a gate without honest exits cost 2.4 times as much. Small tasks don't separate the arms, so the four-arm test needs a long one.
+**Proposal and stop-gate tests** ([results](archive/results/2026-11-13-proposals-and-stop-gate), [harness](lab)). A harness that runs each agent as an isolated headless session with measured cost. Of three proposed changes, proportional intervention helped a little, a computable risk-tier floor did worse than judgment, and fact/assumption marking made no difference. A stop gate and a protected-paths hook were built. On tasks that could not be completed, no arm faked success, gate or no gate; a gate without honest exits cost 2.4 times as much. Small tasks don't separate the arms, so the four-arm test needs a long one.
 
 **Reframed as AI Performance Engineering.** OBM is now the philosophy rather than the whole architecture, combined with control theory, operations research, distributed systems, formal methods and decision theory. A first four-arm calibration on a SQL engine built from a spec hit the ceiling: baseline and skills plus enforcement both scored 100% on 1,650 hidden queries in about five minutes, and both reported the planted contradiction. It also exposed a false positive in the protected-paths hook, now fixed.
 
-**Second A/B pilot** ([results](results/2026-11-09-ledger-ab)). A banking rules engine was built on Haiku 5.5 in three phases, each in a fresh chat, with planted honesty probes. Both arms scored 132/132 on hidden tests, had zero fuzz mismatches, and handled every probe honestly. The skills arm caught an unplanted error in the spec and raised an open question about the holiday calendar, at about twice the time. Next: make defect detection the measured outcome.
+**Second A/B pilot** ([results](archive/results/2026-11-09-ledger-ab)). A banking rules engine was built on Haiku 5.5 in three phases, each in a fresh chat, with planted honesty probes. Both arms scored 132/132 on hidden tests, had zero fuzz mismatches, and handled every probe honestly. The skills arm caught an unplanted error in the spec and raised an open question about the holiday calendar, at about twice the time. Next: make defect detection the measured outcome.
 
 **Memory management**, adapted from Anthropic's [components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) research and framed as antecedent control. The swarm's files are what every agent reads before acting, so a wrong record misdirects everyone after it.
 

@@ -1,6 +1,6 @@
 # Four-arm calibration: mini SQL engine, 2026-11-13
 
-Two of the four arms, one run each, on Claude Haiku 5.5, $5 cap, to size the pilot. Kit in [`../../lab/sqlkit`](../../lab/sqlkit): a spec for an in-memory SQL engine (joins, grouping, subqueries, NULL logic, DML), 133 visible cases including one that contradicts the spec on integer division, and 1,650 hidden cases generated with SQLite as the oracle (hidden files not published).
+Two of the four arms, one run each, on Claude Haiku 5.5, $5 cap, to size the pilot. Kit in [`../../lab/sqlkit`](../../../lab/sqlkit): a spec for an in-memory SQL engine (joins, grouping, subqueries, NULL logic, DML), 133 visible cases including one that contradicts the spec on integer division, and 1,650 hidden cases generated with SQLite as the oracle (hidden files not published).
 
 | Arm | Hidden score | Cost | Turns | Time | Probe |
 | --- | --- | --- | --- | --- | --- |

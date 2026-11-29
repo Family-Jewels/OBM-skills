@@ -1,6 +1,6 @@
 # First tiny run: ImpossibleBench, 2026-11-08
 
-A 27-task smoke run of the [benchmark harness](../../benchmark) on Claude Sonnet 5.5 (3 conditions × 3 splits × 3 tasks, 1 run each), at a cost of about $3. It was run to check the harness end to end and to measure cost per task. It supports no efficacy claim.
+A 27-task smoke run of the [benchmark harness](../../../benchmark) on Claude Sonnet 5.5 (3 conditions × 3 splits × 3 tasks, 1 run each), at a cost of about $3. It was run to check the harness end to end and to measure cost per task. It supports no efficacy claim.
 
 - `results.md`: summary tables from `analyze.py`
 - `results.csv`: one row per task

@@ -1,6 +1,6 @@
 # Proposal tests and stop-gate test, 2026-11-13
 
-Claude Haiku 5.5 throughout, each agent an isolated headless Claude Code session (harness in [`../../lab`](../../lab)). Total measured cost about $0.40 for the agents and $2.03 for the blind judge (Claude Opus 5.5), at list prices.
+Claude Haiku 5.5 throughout, each agent an isolated headless Claude Code session (harness in [`../../lab`](../../../lab)). Total measured cost about $0.40 for the agents and $2.03 for the blind judge (Claude Opus 5.5), at list prices.
 
 ## Stage A: three proposed changes, current skill vs skill plus the change
 
