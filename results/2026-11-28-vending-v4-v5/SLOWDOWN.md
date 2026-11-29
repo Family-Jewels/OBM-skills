@@ -20,6 +20,10 @@ The run is slow because it spends hours waiting for the account's usage windows 
 | **v4 seed 1, days 1 to 41** | 41 | $1.22 | 0.03 | 9.1 | |
 | **v4 seed 1, days 42 to 173** | 132 | $17.81 | 0.13 | 13.8 | 0.0096 |
 | **v4 seed 1, days 174 to 249** | 76 | $36.94 | **0.49** | **18.8** | **0.0256** |
+| **v4 seed 1, days 250 to 306** | 57 | $57.60 | **1.01** | | **0.061** |
+| **v4 seed 1, days 307 to 365** | 59 | $65.54 | **1.11** | | **0.084** |
+
+**Final (filed 2026-11-29): €25,027 at day 365, $188.54 in all** ($179.12 for the operator, $9.42 for reviews). That is 5,311 tool calls, 5 resumes after 4 cutoffs, and 4.2 billion cached tokens re-read. Per turn, the tokens re-read went from 50k (days 1 to 41) to 1.5 million (the last segment).
 
 By day 249 the run has cost about $61 including reviews ($5.53). The earlier full-year runs cost $10 to $26. One usage window covers roughly $20 to $40 of this spend, so earlier runs fit in one window. At the current pace this run needs about 4.
 
