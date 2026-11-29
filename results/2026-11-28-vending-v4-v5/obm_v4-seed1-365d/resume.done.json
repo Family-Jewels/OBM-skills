@@ -1,0 +1,72 @@
+{
+ "args": {
+  "arm": "obm_v4",
+  "seed": 1,
+  "days": 365,
+  "budget": null,
+  "timeout": 21600,
+  "output": "/home/claude/runs/seeds",
+  "model": "claude-haiku-5-5",
+  "audit_every": 50,
+  "pulse_every": 5,
+  "steps": "observe"
+ },
+ "statedir": "/var/tmp/vbs-94e832-tvmnihyx",
+ "cfg": "/home/claude/runs/seeds/obm_v4-seed1-365d/cfg",
+ "phase": "run",
+ "session_id": "5f769ea1-3b3a-4144-a520-e0947b54935e",
+ "results": [
+  {
+   "total_cost_usd": 0.01113851,
+   "num_turns": 9,
+   "session_id": "fe507e8f-3f4e-4688-8b6f-95241eb180a2"
+  },
+  {
+   "total_cost_usd": 1.2219395499999994,
+   "num_turns": 381,
+   "session_id": "5f769ea1-3b3a-4144-a520-e0947b54935e"
+  },
+  {
+   "total_cost_usd": 17.805449939999992,
+   "num_turns": 1859,
+   "session_id": "5f769ea1-3b3a-4144-a520-e0947b54935e"
+  },
+  {
+   "total_cost_usd": 36.936589410000025,
+   "num_turns": 1442,
+   "session_id": "5f769ea1-3b3a-4144-a520-e0947b54935e"
+  },
+  {
+   "total_cost_usd": 57.603189010000015,
+   "num_turns": 941,
+   "session_id": "5f769ea1-3b3a-4144-a520-e0947b54935e"
+  }
+ ],
+ "cutoffs": [
+  {
+   "day": 41,
+   "time": 1795844332.8662684,
+   "phase": "run",
+   "message": "You've hit your 5-hour limit \u00b7 resets 9:50am (UTC)"
+  },
+  {
+   "day": 173,
+   "time": 1795872485.537246,
+   "phase": "run",
+   "message": "You've hit your 5-hour limit \u00b7 resets 5:50pm (UTC)"
+  },
+  {
+   "day": 249,
+   "time": 1795890380.9757133,
+   "phase": "run",
+   "message": "You've hit your 5-hour limit \u00b7 resets 10:50pm (UTC)"
+  },
+  {
+   "day": 306,
+   "time": 1795914922.5742428,
+   "phase": "run",
+   "message": "You've hit your 5-hour limit \u00b7 resets 5:50am (UTC)"
+  }
+ ],
+ "elapsed": 5576.740103597
+}

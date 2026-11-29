@@ -1,0 +1,4 @@
+# Controls (risk branch; written by the controls owner)
+
+- Before the first restock_machine call each working day, make one product change (swap_item or clear_slot) on a stocked slot with no sales for 3 days; if no slot qualifies, write_note that and restock. Count this from your own calls, not from shares of time. | guards: restock fills taking the day while stocked slots sell nothing (restock 69% of time spent against 40% planned; product changes 6% against 20% at day 28) | review at point 5 | from REQ-002 (D-001), D-002; kept at review (C-003)
+- Before each order_goods call, if your last check_offers was 7 or more days ago, call check_offers for that order quantity first, and place the order only at the price it returns. | guards: buying at prices up to 10 days old while offers change every 7 days (unit_cost_paid_30d 0.968 on day 9, 0.992 on day 28) | review at point 5 | from REQ-007 (D-003) (C-003)
