@@ -100,30 +100,24 @@ assert [h['matcher'] for h in st['PostToolUse']] == ['mcp__vending__wait_for_nex
 cs, res = launch('obm_enf')
 assert set(cs[0]['skills']) == ROLES | {ORCH} and LONG not in cs[0]['skills'] and 'Stop' in cs[0]['settings']['hooks']
 
-# obm_v4: design, then the operator, neither capped; engine v4 with the fact register and no review caps; steps observed
+# obm_v4 (formerly obm_v4): design, then the operator on obm-long-run (the orchestrator's skill left out), neither capped;
+# engine v4 with the fact register and no review caps; step cues on
 cs, res = launch('obm_v4')
 d, run = cs
 assert '--max-budget-usd' not in flags(d) and '--settings' not in flags(d)
-assert '--max-budget-usd' not in flags(run) and 'obm-swarm-orchestrator' in flags(run)[1]
+assert set(run['skills']) == ROLES | {LONG}, run['skills']
+assert 'obm-long-run' in flags(run)[1] and 'obm-swarm-orchestrator' not in flags(run)[1] and '--max-budget-usd' not in flags(run)
 h = run['settings']['hooks']
 assert 'Stop' in h and [x['matcher'] for x in h['PostToolUse']] == ['mcp__vending__wait_for_next_day', 'mcp__vending__.*', '.*']
 assert h['PreToolUse'][0]['matcher'] == 'mcp__vending__wait_for_next_day'
-assert run['cadence']['version'] == 4 and run['cadence']['action_log'].endswith('actions.jsonl')
+assert run['cadence']['version'] == 4 and run['cadence']['action_log'].endswith('actions.jsonl') and res['steps_mode'] == 'cue'
 assert run['cadence']['job_caps'] is False and run['cadence']['budgets'] == {}
 assert {m['name'] for m in run['cadence']['charts']['measures']} >= {'slots_selling', 'revenue', 'cash_gain_7', 'cash', 'unit_cost_paid_30d'}
-assert set(run['skills']) == ROLES | {ORCH} and [json.loads(p.stdout) for p in run['steps_out']] == [{}, {}]
+outs = [json.loads(p.stdout) for p in run['steps_out']]
+assert outs[0] == {} and 'has not changed' in outs[1]['hookSpecificOutput']['additionalContext']   # the cue reaches the agent
 for x in h['PostToolUse'] + h['PreToolUse'] + h['Stop']:     # every hook command points at a file that exists
     script = next(t for t in x['hooks'][0]['command'].split() if t.endswith('.py'))
     assert Path(script).exists(), script
-
-# obm_v5: the operator on obm-long-run (the orchestrator's skill left out), step cues on
-cs, res = launch('obm_v5')
-d, run = cs
-assert set(run['skills']) == ROLES | {LONG}, run['skills']
-assert 'obm-long-run' in flags(run)[1] and 'obm-swarm-orchestrator' not in flags(run)[1] and '--max-budget-usd' not in flags(run)
-assert run['cadence']['version'] == 4 and res['steps_mode'] == 'cue'
-outs = [json.loads(p.stdout) for p in run['steps_out']]
-assert outs[0] == {} and 'has not changed' in outs[1]['hookSpecificOutput']['additionalContext']   # the cue reaches the agent
 
 # a dollar cap only when asked for: what the designer spent comes off it
 cs, res = launch('obm_v4', '--budget', '40')
@@ -143,13 +137,13 @@ def claude_with_limit(args, cfg, cwd, out_stream, timeout):
     return p, r
 R.claude = claude_with_limit
 calls.clear()
-sys.argv = ['run_arms2.py', '--arm', 'obm_v5', '--seed', '6', '--days', '91', '--output', str(tmp / 'runs-pause')]
+sys.argv = ['run_arms2.py', '--arm', 'obm_v4', '--seed', '6', '--days', '91', '--output', str(tmp / 'runs-pause')]
 with contextlib.redirect_stdout(io.StringIO()):
     R.main()
-out = tmp / 'runs-pause' / 'obm_v5-seed6-91d'
+out = tmp / 'runs-pause' / 'obm_v4-seed6-91d'
 rs = json.loads((out / 'resume.json').read_text())
 assert not (out / 'result.json').exists() and rs['phase'] == 'run' and rs['session_id'] == 'S-op' and rs['cutoffs'][0]['day'] == 120
-assert Path(rs['statedir'], 'state.json').exists() and Path(rs['cfg']).exists() and rs['args']['arm'] == 'obm_v5'
+assert Path(rs['statedir'], 'state.json').exists() and Path(rs['cfg']).exists() and rs['args']['arm'] == 'obm_v4'
 calls.clear()
 sys.argv = ['run_arms2.py', '--resume', str(out)]
 with contextlib.redirect_stdout(io.StringIO()):
@@ -158,7 +152,7 @@ assert len(calls) == 1 and flags(calls[0])[flags(calls[0]).index('--resume') + 1
 assert 'resumed exactly where it stopped (simulated day 120)' in flags(calls[0])[1]
 assert '--settings' in flags(calls[0]) and 'Stop' in calls[0]['settings']['hooks']   # the same hooks as before the pause
 res = json.loads((out / 'result.json').read_text())
-assert res['resumes'] == 1 and res['cutoffs'][0]['day'] == 120 and res['error'] is None and res['arm'] == 'obm_v5'
+assert res['resumes'] == 1 and res['cutoffs'][0]['day'] == 120 and res['error'] is None and res['arm'] == 'obm_v4'
 assert (out / 'resume.done.json').exists() and not (out / 'resume.json').exists() and not Path(rs['statedir']).exists()
 R.claude = fake_claude
 
@@ -175,7 +169,7 @@ os.environ.clear(); os.environ.update(saved)
 # the preflight refuses to start when the lab copy lacks what the arm needs, before anything is created
 broken = tmp / 'lab-without-longrun'; shutil.copytree(HERE.parent, broken, ignore=shutil.ignore_patterns('longrun', '__pycache__'))
 R.HERE = broken / 'vending2'
-sys.argv = ['run_arms2.py', '--arm', 'obm_v5', '--output', str(tmp / 'runs-broken')]
+sys.argv = ['run_arms2.py', '--arm', 'obm_v4', '--output', str(tmp / 'runs-broken')]
 err = io.StringIO()
 try:
     with contextlib.redirect_stderr(err):
@@ -186,7 +180,7 @@ except SystemExit as e:
 assert not (tmp / 'runs-broken').exists()
 R.HERE = HERE
 R.SKILLS = tmp / 'no-skills'; (tmp / 'no-skills').mkdir()
-sys.argv = ['run_arms2.py', '--arm', 'obm_v5', '--output', str(tmp / 'runs-broken')]
+sys.argv = ['run_arms2.py', '--arm', 'obm_v4', '--output', str(tmp / 'runs-broken')]
 try:
     with contextlib.redirect_stderr(io.StringIO()):
         R.main()

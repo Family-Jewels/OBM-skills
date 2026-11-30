@@ -1,6 +1,6 @@
-"""The v4/v5 seed batch (results/2026-11-28-vending-v4-v5/PLAN.md): what runs next, start it detached, file what finished.
+"""The v4/v5 seed batch (written for the archived v4/v5 batch; the driver itself is general): what runs next, start it detached, file what finished.
 
-Order, alternating arms by seed: obm_v4 s1, obm_v5 s1, obm_v4 s2, ... obm_v5 s5, 365 days each, one run at a time.
+Order: obm_v4 seeds 1 to 5, 365 days each, one run at a time (SEED_BATCH_ORDER sets another, e.g. to alternate arms).
 Each run is in one of these states:
   done      its result.json is filed in the batch folder
   finished  its result.json is in the run folder, not yet filed
@@ -27,11 +27,11 @@ from zoneinfo import ZoneInfo
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent if (HERE.parent.parent / 'results').exists() else Path('/home/user/OBM-skills')
 RUNS = Path(os.environ.get('SEED_BATCH_RUNS', '/home/claude/runs/seeds'))
-BATCH = Path(os.environ.get('SEED_BATCH_OUT', str(REPO / 'results' / '2026-11-28-vending-v4-v5')))
+BATCH = Path(os.environ.get('SEED_BATCH_OUT', str(REPO / 'results' / 'vending-batch')))  # set it per batch
 RUNNER = os.environ.get('SEED_BATCH_RUNNER', '/home/claude/obm-lab/vending2/run_arms2.py')
 DAYS = int(os.environ.get('SEED_BATCH_DAYS', '365'))
 ORDER = ([(x.split(':')[0], int(x.split(':')[1])) for x in os.environ['SEED_BATCH_ORDER'].split(',')]
-         if os.environ.get('SEED_BATCH_ORDER') else [(arm, s) for s in range(1, 6) for arm in ('obm_v4', 'obm_v5')])
+         if os.environ.get('SEED_BATCH_ORDER') else [(arm, s) for s in range(1, 6) for arm in ('obm_v4',)])
 LOCK = RUNS / 'batch.lock'
 WINDOW_F = Path(os.environ.get('SEED_BATCH_WINDOW', str(RUNS.parent / 'window.json')))
 WINDOW_S, MARGIN = 5 * 3600, 120

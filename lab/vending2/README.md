@@ -13,8 +13,7 @@ Every arm gets the benchmark's briefing, its 22 business tools and the same extr
 | `obm_enf` | `obm` plus `vb_stop_gate2.py`, a Stop hook that reads the simulator's own state and refuses to stop before the last day |
 | `obm_cadence` | The system runs the review cadence (engine v1), with the stop gate |
 | `obm_v2`, `obm_v3` | Engines v2 (experiments, opportunity reviews) and v3 (the Strategist) |
-| `obm_v4` | Engine v4: separate risk and improvement branches, the fact register from every action, the request ledger, the Organizer, and change verdicts judged by the system ([`../longrun/verify.py`](../longrun/verify.py)). The operator uses the orchestrator skill |
-| `obm_v5` | `obm_v4`, with the operator on the [`obm-long-run`](../../skills/obm-long-run/SKILL.md) skill instead of the orchestrator's (which is not installed, so the model has one way to run the work), and the system's step cues on |
+| `obm_v4` | Engine v4: separate risk and improvement branches, the fact register from every action, the request ledger, the Organizer, and change verdicts judged by the system ([`../longrun/verify.py`](../longrun/verify.py)). The operator uses the [`obm-long-run`](../../skills/obm-long-run/SKILL.md) skill (the orchestrator's is not installed, so the model has one way to run the work), and the system's step cues are on. Until 2026-11-30 this arm was `obm_v5`. The earlier `obm_v4`, with the operator on the orchestrator's skill and no cues, was scrapped ([archive](../../archive/results/2026-11-28-vending-v4-v5))
 
 ## Flags
 
@@ -22,7 +21,7 @@ Every arm gets the benchmark's briefing, its 22 business tools and the same extr
 | --- | --- | --- |
 | `--budget USD` | none | A dollar cap on the run's sessions. Without it, only the usage limits bound spend |
 | `--timeout S` | 21600 | The harness's wall clock, for a hung run. A year at v3's pace takes about 7,000 s |
-| `--steps observe\|cue\|off` | `cue` for `obm_v5`, else `observe` | Every arm's tool calls are recorded to `<out>/steps.jsonl` by [`../longrun/steps_hook.py`](../longrun/steps_hook.py), and `result.json` gets the behaviour summary. `cue` also hands the agent the step cues, so it is an intervention |
+| `--steps observe\|cue\|off` | `cue` for `obm_v4`, else `observe` | Every arm's tool calls are recorded to `<out>/steps.jsonl` by [`../longrun/steps_hook.py`](../longrun/steps_hook.py), and `result.json` gets the behaviour summary. `cue` also hands the agent the step cues, so it is an intervention |
 
 `result.json` also records `budget_usd`, `steps_mode`, the step summary (`steps`) and, for engine v4, the change verdicts (`change_verdicts`: judged, as predicted, expected by chance, the wrong way, could not judge).
 

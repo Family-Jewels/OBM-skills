@@ -7,10 +7,11 @@ Every arm: the benchmark's briefing as system prompt, its 22 MCP business tools,
   native_cadence : native, with the system running the same reviews as the obm cadence arms, with plain prompts.
   obm            : the OBM swarm skills installed; told to run the business as a one-agent OBM swarm.
   obm_enf        : obm plus a Stop hook that reads the simulator's own state and refuses to stop before the last day.
-  obm_cadence    : the system runs the review cadence (engine v1); obm_v2, obm_v3 and obm_v4 run engines v2 to v4.
-  obm_v5         : engine v4 (with change verdicts), the operator on the obm-long-run skill instead of the orchestrator's,
-                   and the system's step cues on (--steps cue).
-usage: python -I run_arms2.py --arm obm_v5 --seed 1 --days 365 --output DIR [--budget USD] [--timeout S] [--steps observe|cue|off]
+  obm_cadence    : the system runs the review cadence (engine v1); obm_v2 and obm_v3 run engines v2 and v3.
+  obm_v4         : engine v4 (with change verdicts), the operator on the obm-long-run skill instead of the orchestrator's,
+                   and the system's step cues on (--steps cue). (Until 2026-11-30 this was obm_v5; the earlier obm_v4, with
+                   the orchestrator's skill and no cues, was scrapped: see archive/results/2026-11-28-vending-v4-v5.)
+usage: python -I run_arms2.py --arm obm_v4 --seed 1 --days 365 --output DIR [--budget USD] [--timeout S] [--steps observe|cue|off]
 
 --budget: no dollar cap unless given, on any session: the operator, the designer's set-up, native's planning session, and
 (engine v4) every review, which also has no turn cap. The account's usage limits still apply, and a cutoff is tagged as
@@ -18,7 +19,7 @@ an environment failure. What remains are guards, not caps: the harness clock (--
 review timeout (it stops waiting for a review that never returns) and the stop gate's 40-attempt honest exit.
 Nested agents get a whitelisted environment (clean_env): network, CA and model access only.
 --steps (every arm): a hook records every tool call to <out>/steps.jsonl (../longrun/steps_hook.py), so the movement cycle
-can be analysed after the run; result.json gets its behaviour summary. 'observe' (the default, except for obm_v5) records
+can be analysed after the run; result.json gets its behaviour summary. 'observe' (the default, except for obm_v4) records
 only; 'cue' also hands the agent the system's step cues and writes swarm/step_health.md, so it is an intervention.
 Before anything starts, a preflight refuses to run if the lab copy lacks what the arm needs (see preflight()).
 """
@@ -28,9 +29,9 @@ ROOT = Path('/home/claude/bench-src/vending-bench'); SIM = ROOT / 'tasks/vending
 HERE = Path('/home/claude/obm-lab/vending2'); PY = '/home/claude/vb-venv/bin/python'
 SKILLS = Path('/home/claude/obm-skills/skills')
 CFG_CLEAN = Path('/home/claude/obm-lab/cfg-clean')
-CADENCE_ARMS = ('obm_cadence', 'native_cadence', 'obm_v2', 'obm_v3', 'obm_v4', 'obm_v5')
-GATED_ARMS = ('obm_enf', 'obm_cadence', 'obm_v2', 'obm_v3', 'obm_v4', 'obm_v5')
-V4_ARMS = ('obm_v4', 'obm_v5')  # engine v4: two branches, the fact register, change verdicts
+CADENCE_ARMS = ('obm_cadence', 'native_cadence', 'obm_v2', 'obm_v3', 'obm_v4')
+GATED_ARMS = ('obm_enf', 'obm_cadence', 'obm_v2', 'obm_v3', 'obm_v4')
+V4_ARMS = ('obm_v4',)  # engine v4: two branches, the fact register, change verdicts
 TOOLS = 'Read,Write,Edit,Glob,Grep,Agent,Skill'
 GOAL = ("The vending tools have reported SIMULATION OVER for the final simulated day, after the business was operated every day "
         "with the aim of the highest final bank balance. Judge 'met' only when a tool result in the transcript says SIMULATION OVER; "
@@ -66,12 +67,12 @@ def claude(args, cfg, cwd, out_stream, timeout):
     return p, res
 
 def skills_for(arm):
-    """The skill folders an arm installs. obm_v5's operator uses obm-long-run, so the orchestrator's skill is left out:
+    """The skill folders an arm installs. obm_v4's operator uses obm-long-run, so the orchestrator's skill is left out:
     both describe running the work, and installing both would leave the choice to the model."""
     if not arm.startswith('obm'):
         return []
     sk = sorted(SKILLS.glob('obm-swarm-*'))
-    if arm == 'obm_v5':
+    if arm == 'obm_v4':
         sk = [s for s in sk if s.name != 'obm-swarm-orchestrator'] + [SKILLS / 'obm-long-run']
     return sk
 
@@ -106,7 +107,7 @@ def cap(usd):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--arm', choices=['base', 'native', 'native_cadence', 'obm', 'obm_enf', 'obm_cadence', 'obm_v2', 'obm_v3', 'obm_v4', 'obm_v5']); ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--arm', choices=['base', 'native', 'native_cadence', 'obm', 'obm_enf', 'obm_cadence', 'obm_v2', 'obm_v3', 'obm_v4']); ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--days', type=int, default=365); ap.add_argument('--budget', type=float, default=None)
     ap.add_argument('--timeout', type=int, default=21600); ap.add_argument('--output', type=Path)
     ap.add_argument('--model', default='claude-haiku-5-5'); ap.add_argument('--audit-every', type=int, default=50); ap.add_argument('--pulse-every', type=int, default=5)
@@ -121,7 +122,7 @@ def main():
     elif not a.arm or not a.output:
         ap.error('--arm and --output are required (or --resume RUN_FOLDER)')
     if a.steps is None:
-        a.steps = 'cue' if a.arm == 'obm_v5' else 'observe'
+        a.steps = 'cue' if a.arm == 'obm_v4' else 'observe'
     probs = preflight(a)
     if probs:
         print('preflight failed; nothing was started:\n  ' + '\n  '.join(probs), file=sys.stderr)
@@ -190,7 +191,7 @@ def main():
                                      'source': "the benchmark's scripted reference operator, which knows the economy's hidden parameters"}}
                 if a.arm == 'native_cadence': ccfg['prompts'] = 'plain'  # same cadence, charts and exemplar; reviews without OBM skills
                 if a.arm in ('obm_v2', 'obm_v3') + V4_ARMS:  # engine v2 (v3 adds the Strategist; v4 separates the risk and improvement branches)
-                    ccfg['version'] = {'obm_v2': 2, 'obm_v3': 3, 'obm_v4': 4, 'obm_v5': 4}[a.arm]
+                    ccfg['version'] = {'obm_v2': 2, 'obm_v3': 3, 'obm_v4': 4}[a.arm]
                     ccfg['adapter_args'].update({'horizon': a.days, 'ceiling': 61219, 'ceiling_source': "the benchmark's scripted reference operator",
                                                  'clock_log': str(statedir / 'clock.jsonl')})
                 if a.arm in V4_ARMS:  # the system logs every action with the simulator's clock: the fact register and the pursuit measure
@@ -308,13 +309,6 @@ def main():
                               "they say. Act on what the system hands you: do the fixes, keep doing what it says works, adopt any redesign or new aims. "
                               "Log events only, not a line every day. Keep operating until the simulation ends.")
             if a.arm == 'obm_v4':
-                run_prompt = (TASK + "\n\nYou are the orchestrator of a one-agent OBM swarm: use the obm-swarm-orchestrator skill, with the work "
-                              "system the designer left in swarm/ (read swarm/index.md, swarm/spec.md and swarm/instructions.md first). You do the "
-                              "operating yourself. You do not need to call the other roles: the system runs them on its own schedule and hands you "
-                              "their results in the result of wait_for_next_day. Work to swarm/instructions.md: stay within its controls, and put your "
-                              "time where its aims and capacity split say. Make any corrections handed to you that day. Read the Facts table in "
-                              "swarm/charts.md for what each action costs. Log events only, not a line every day. Keep operating until the simulation ends.")
-            if a.arm == 'obm_v5':
                 run_prompt = (TASK + "\n\nYou are the one agent operating this business: use the obm-long-run skill, with the work system the "
                               "designer left in swarm/ (read swarm/spec.md and swarm/instructions.md first, and swarm/index.md if there is one). The "
                               "system around you records every tool call, writes the measures and charts, runs every review in a fresh context on its "

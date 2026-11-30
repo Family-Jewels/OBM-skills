@@ -35,9 +35,9 @@ elif mode == 'crash':
 ''')
 # 2026-11-28 23:00 UTC = 17:00 in Chicago: the window resets at 19:20 Chicago = 01:20 UTC on 29 Nov
 cut_at = 1795906800.0
-plan.write_text(json.dumps({'obm_v5-seed1-3d': ['pause'], 'obm_v4-seed2-3d': ['crash', 'ok'], 'obm_v5-seed2-3d': ['timeout', 'ok']}))
+plan.write_text(json.dumps({'obm_x-seed1-3d': ['pause'], 'obm_v4-seed2-3d': ['crash', 'ok'], 'obm_x-seed2-3d': ['timeout', 'ok']}))
 env = {**os.environ, 'SEED_BATCH_RUNS': str(runs), 'SEED_BATCH_OUT': str(out), 'SEED_BATCH_RUNNER': str(fake), 'SEED_BATCH_DAYS': '3',
-       'SEED_BATCH_ORDER': 'obm_v4:1,obm_v5:1,obm_v4:2,obm_v5:2', 'FAKE_PLAN': str(plan), 'FAKE_STATEDIR': str(tmp / 'state'),
+       'SEED_BATCH_ORDER': 'obm_v4:1,obm_x:1,obm_v4:2,obm_x:2', 'FAKE_PLAN': str(plan), 'FAKE_STATEDIR': str(tmp / 'state'),
        'FAKE_CUT_AT': str(cut_at)}
 
 def tick(at=None):
@@ -56,31 +56,31 @@ H = 3600; W = 5 * H + 120                      # a window, and the margin the dr
 t = cut_at - 6 * H
 r = tick(t); assert r['action'] == 'started' and r['started'] == 'obm_v4-seed1-3d', r
 r = tick(t + 60); assert r['filed'][0]['run'] == 'obm_v4-seed1-3d' and r['action'] == 'waiting', r   # next run waits for the refresh
-assert r['run'] == 'obm_v5-seed1-3d' and r['resume_after'] == t + W and 'refreshes' in r['why'], r
+assert r['run'] == 'obm_x-seed1-3d' and r['resume_after'] == t + W and 'refreshes' in r['why'], r
 assert json.loads((tmp / 'window.json').read_text())['next_reset'] == t + W
 assert (out / 'obm_v4-seed1-3d' / 'result.json').exists() and (out / 'obm_v4-seed1-3d' / 'workspace' / 'swarm' / 'spec.md').exists()
 assert not (out / 'obm_v4-seed1-3d' / 'stream.jsonl').exists()                                                   # the transcript stays behind
 import gzip
 assert gzip.open(out / 'obm_v4-seed1-3d' / 'steps.jsonl.gz').read() == b'{"i": 1}\n'                       # the step log, compressed
-r = tick(t + W + 60); assert r['action'] == 'started' and r['started'] == 'obm_v5-seed1-3d', r             # alternates arms, at the refresh
+r = tick(t + W + 60); assert r['action'] == 'started' and r['started'] == 'obm_x-seed1-3d', r             # alternates arms, at the refresh
 r = tick(cut_at + 60)
-assert r['action'] == 'waiting' and r['run'] == 'obm_v5-seed1-3d' and r['resume_after_utc'] == '2026-11-29 01:22 UTC', r  # the account's limit blocks the batch
+assert r['action'] == 'waiting' and r['run'] == 'obm_x-seed1-3d' and r['resume_after_utc'] == '2026-11-29 01:22 UTC', r  # the account's limit blocks the batch
 assert json.loads((tmp / 'window.json').read_text())['next_reset'] == r['resume_after']                     # the CLI's reset replaces the estimate
 t = cut_at + 3 * H
-r = tick(t); assert r['action'] == 'resumed' and r['started'] == 'obm_v5-seed1-3d' and r['resume'], r
-r = tick(t + 60); assert r['filed'][0]['run'] == 'obm_v5-seed1-3d' and r['action'] == 'waiting' and r['resume_after'] == t + W, r
+r = tick(t); assert r['action'] == 'resumed' and r['started'] == 'obm_x-seed1-3d' and r['resume'], r
+r = tick(t + 60); assert r['filed'][0]['run'] == 'obm_x-seed1-3d' and r['action'] == 'waiting' and r['resume_after'] == t + W, r
 t += W + 60
 r = tick(t); assert r['started'] == 'obm_v4-seed2-3d', r
 r = tick(t + 60); assert r['failures'][0]['run'] == 'obm_v4-seed2-3d' and r['action'] == 'waiting', r      # a crash: logged; the rerun waits too
 t += W + 60
 r = tick(t); assert r['started'] == 'obm_v4-seed2-3d', r
-r = tick(t + W + 60); assert r['filed'][0]['run'] == 'obm_v4-seed2-3d' and r['started'] == 'obm_v5-seed2-3d', r  # a run past the refresh starts at once
+r = tick(t + W + 60); assert r['filed'][0]['run'] == 'obm_v4-seed2-3d' and r['started'] == 'obm_x-seed2-3d', r  # a run past the refresh starts at once
 t += W + 60
-r = tick(t + W + 60); assert r['failures'][0]['why'] == 'Wall-clock timeout' and r['started'] == 'obm_v5-seed2-3d', r    # the harness clock: run again
+r = tick(t + W + 60); assert r['failures'][0]['why'] == 'Wall-clock timeout' and r['started'] == 'obm_x-seed2-3d', r    # the harness clock: run again
 t += W + 60
-r = tick(t + W + 60); assert r['filed'][0]['run'] == 'obm_v5-seed2-3d' and r['action'] == 'complete', r
+r = tick(t + W + 60); assert r['filed'][0]['run'] == 'obm_x-seed2-3d' and r['action'] == 'complete', r
 fails = json.loads((out / 'environment-failures.json').read_text())
-assert [f['run'] for f in fails] == ['obm_v4-seed2-3d', 'obm_v5-seed2-3d'], fails
+assert [f['run'] for f in fails] == ['obm_v4-seed2-3d', 'obm_x-seed2-3d'], fails
 st = [json.loads(l) for l in subprocess.run([sys.executable, '-I', str(HERE / 'seed_batch.py'), 'status'], env=env, capture_output=True,
                                             text=True, check=True).stdout.splitlines()]
 assert [s['state'] for s in st] == ['done'] * 4 and st[1]['resumes'] == 1, st

@@ -20,13 +20,15 @@ Every link into this folder was updated when it moved, on 2026-11-29. To read an
 | [2026-11-15-skills-vs-native](results/2026-11-15-skills-vs-native) | Six arms, seed 1, 365 days | One seed, superseded by the five-seed test. Enforcement alone (`obm_enf`, €9,293) and the base arm (€8,187) did worse than the cadence arm (€18,847). One run was lost to the harness clock |
 | [2026-11-18-v2-smoke](results/2026-11-18-v2-smoke), [-v2-smoke-experiments](results/2026-11-19-v2-smoke-experiments), [-v2-smoke-clean](results/2026-11-19-v2-smoke-clean) | Engine v2 smoke runs: the experiment lifecycle | v2 was replaced by v3 |
 | [2026-11-19-v2-seed1](results/2026-11-19-v2-seed1) | Engine v2, seed 1, 365 days | **Made it worse**: €11,852, against the v1 cadence arm's €18,847 on the same seed. The reason for v3 |
-| [2026-11-28-vending-v4-v5-smoke-round1](results/2026-11-28-vending-v4-v5-smoke-round1) | The first v4 smoke run, before the round-1 fixes | Superseded by the re-smoke in `results/2026-11-28-vending-v4-v5/smoke` |
+| [2026-11-28-vending-v4-v5](results/2026-11-28-vending-v4-v5) | The pre-registered v4 against v5 batch: the plan, both smoke runs, v4 seed 1, and the slowdown diagnosis | **v4 was scrapped** on 2026-11-30, so the comparison is gone. v4 seed 1 made €25,027 but cost $188 (v3 reached €27,938 by day 343 for $36). What was v5 is now v4. Its smoke run, `smoke/obm_v5-seed6-91d` (€5,870 in 91 days), is the only run of the current v4. `SLOWDOWN.md` (context growth in one long operator session) still applies to it |
+| [2026-11-28-vending-v4-v5-smoke-round1](results/2026-11-28-vending-v4-v5-smoke-round1) | The first v4 smoke run, before the round-1 fixes | Superseded by the re-smoke in `2026-11-28-vending-v4-v5/smoke` |
 
 ## Methods (`lab/`)
 
 | Folder | What it was | Why archived |
 | --- | --- | --- |
 | [lab/vending](lab/vending) | The first Vending Bench runner (`run_arms.py`) and its operator protocol | Replaced by `lab/vending2`. It ran the archived 30-day and 365-day four-arm tests |
+| [lab/vending2/run_batch.sh](lab/vending2/run_batch.sh) | The loop that drove the v4/v5 batch | Tied to the scrapped plan. `lab/vending2/seed_batch.py` (the general driver) stays |
 | [lab/variants](lab/variants) | The exact wording of the three proposed protocol changes, as diffs | None adopted. The floor diff made decisions worse |
 
 ## Still active, though some of it is old
@@ -34,5 +36,5 @@ Every link into this folder was updated when it moved, on 2026-11-29. To read an
 These were left in place because current code depends on them:
 
 - **Engines v1 to v3** (`lab/cadence/engine.py`, `engine_v2.py`). Engine v4 imports from them.
-- **The old arms** in `lab/vending2/run_arms2.py`. They share one launch path with v4 and v5.
-- **The five-seed test and v3 seed 1** in `results/`. They are the baselines the v4/v5 plan compares against.
+- **The old arms** in `lab/vending2/run_arms2.py`. They share one launch path with v4.
+- **The five-seed test and v3 seed 1** in `results/`. They are the baselines for the next plan.
