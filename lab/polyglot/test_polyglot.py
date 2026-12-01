@@ -60,7 +60,22 @@ def main():
         rd = a.read()
         assert rd["period"] == 2 and rd["over"] and rd["measures"]["solved"] == 1 and rd["measures"]["pass_rate"] == 50.0
         assert rd["units"]["python"] == {"lang_solved": 1, "lang_finished": 2}
-    print("ok: server lifecycle, hidden tests, two attempts, read-only files, token status, adapter")
+        # the single arm: one exercise per session, the state still counts the whole run; the harness gives up from argv
+        sd2 = t / "state2"; ws2 = t / "ws2"; ws2.mkdir()
+        sys.path.insert(0, str(HERE)); import pg_server
+        b = pg_server.Bench(t / "kit", ws2, sd2, "1", only="python/adder-b")
+        try:
+            b.open_exercise("python/adder-a"); raise AssertionError("a single session must not open another exercise")
+        except ValueError:
+            pass
+        b.open_exercise("python/adder-b")
+        r = b.give_up("python/adder-b", "test")
+        assert "of 2 exercises" in r and "SESSION OVER" in r and "BENCHMARK OVER" not in r, r
+        s2 = json.loads((sd2 / "state.json").read_text())
+        assert (s2["total"], s2["finished"], s2["over"]) == (2, 1, False)
+        pg_server.Bench(t / "kit", ws2, sd2, "1").give_up("python/adder-a", "session ended unfinished (harness)")
+        assert json.loads((sd2 / "state.json").read_text())["over"]
+    print("ok: server lifecycle, hidden tests, two attempts, read-only files, token status, single arm, adapter")
 
 
 if __name__ == "__main__":

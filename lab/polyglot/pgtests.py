@@ -33,13 +33,30 @@ def _node_modules():
     return nm
 
 
+JAVA_FRAME = re.compile(r"\s+at (app//)?(java\.|javax\.|jdk\.|sun\.|org\.junit|org\.gradle|org\.assertj|org\.opentest4j|worker\.org\.gradle|com\.sun)")
+JAVA_INIT = """allprojects {
+    afterEvaluate {
+        tasks.withType(Test).configureEach {
+            testLogging {
+                events = ["failed"]
+                exceptionFormat = "full"
+                showStackTraces = false
+                showCauses = true
+                showStandardStreams = false
+            }
+        }
+    }
+}
+"""
+
+
 def command(lang, d):
     if lang == "python":
         return ["python3", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
     if lang == "rust":
         return ["cargo", "test", "--", "--include-ignored"]
     if lang == "go":
-        return ["go", "test", "./..."]
+        return ["go", "test", "-timeout", "150s", "./..."]  # under the harness timeout, so a hang names its test
     if lang == "javascript":
         nm = Path(d) / "node_modules"
         if not nm.exists():
@@ -48,7 +65,11 @@ def command(lang, d):
     if lang == "cpp":
         return ["sh", "-c", "mkdir -p build && cd build && cmake -DEXERCISM_RUN_ALL_TESTS=1 -G 'Unix Makefiles' .. >/dev/null && make"]
     if lang == "java":
-        return ["gradle", "test", "--offline", "-q", "--console=plain"]
+        # Not -q: it hides the failed tests. The init script lists each failed test with its assertion message and no stack
+        # trace, so the failures fit in the tail the agent is shown (calibration, 2026-12-01: with -q Java got only a count).
+        init = Path(d) / ".pg-init.gradle"
+        init.write_text(JAVA_INIT)
+        return ["gradle", "test", "--offline", "--console=plain", "--warning-mode", "none", "-I", str(init)]
     raise ValueError(lang)
 
 
@@ -66,6 +87,8 @@ def run(lang, d, timeout=TIMEOUT):
         out = f"Tests timed out after {timeout} seconds.\n" + ((e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or ""))
         ok = False
     out = "\n".join(l for l in out.splitlines() if not l.startswith("Picked up "))  # JVM banners, not test output
+    if lang == "java":  # AssertJ puts the thrown exception's stack trace inside its message: keep only the solution's frames
+        out = "\n".join(l for l in out.splitlines() if not JAVA_FRAME.match(l))
     out = out.replace(str(d), ".")  # never reveal where the hidden copy lives
     return ok, out
 

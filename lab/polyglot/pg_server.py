@@ -29,7 +29,8 @@ ATTEMPTS = 2
 class Bench:
     def __init__(self, kit, ws, sd, batch, only=None, token_status=None):
         self.token_status = token_status
-        self.kit, self.ws, self.sd, self.batch = Path(kit), Path(ws), Path(sd), batch
+        self.kit, self.ws, self.sd, self.batch = Path(kit), Path(ws), Path(sd), int(batch)
+        self.only = only  # the single arm: this session may open one exercise; the state still covers the whole run
         man = json.loads((self.kit / "manifest.json").read_text()); m = man["exercises"]
         if man.get("shared"):  # where prepare.py built the shared node_modules and Gradle cache
             pgtests.SHARED = Path(man["shared"])
@@ -40,7 +41,7 @@ class Bench:
         if self.state_p.exists():
             self.st = json.loads(self.state_p.read_text())
         else:
-            self.st = {"total": len(self.order), "batch": batch, "exercises": {}, "finished": 0, "solved": 0,
+            self.st = {"total": len(m), "batch": self.batch, "exercises": {}, "finished": 0, "solved": 0,
                        "solved_first": 0, "given_up": 0, "over": False, "started": time.time()}
             self.save()
 
@@ -71,6 +72,9 @@ class Bench:
         return line
 
     def over_note(self):
+        if self.only:
+            done = self.st["exercises"].get(self.only, {}).get("status") in ("passed", "failed", "given up")
+            return f"\n\nSESSION OVER: {self.only}, the one exercise of this session, is finished." if done else ""
         return ("\n\nBENCHMARK OVER: every exercise is finished. " + self.summary()) if self.st["over"] else ""
 
     # --- tools -------------------------------------------------------------------------------------------------------
