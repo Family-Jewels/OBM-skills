@@ -2,6 +2,10 @@
 
 Tools for the step-by-step tests that build toward the four-arm experiment (baseline, protocols only, enforcement only, both). See [`../framework/implementation-layers.md`](../framework/implementation-layers.md) for the design being tested.
 
+## Current test bed: Aider Polyglot
+
+[`polyglot/`](polyglot): Aider's 225-exercise Polyglot benchmark run as one long session, with six arms from Aider's own per-exercise protocol (calibration) to the full OBM system on the cadence engine. Ground truth comes from the benchmark server's ledger; the tests stay hidden from the agent.
+
 ## Harness
 
 | File | What it does |

@@ -1,0 +1,9 @@
+{"t": 1796093153.566287, "period": 1, "event": "preflight", "problems": ["horizon too short for celeration; level charts only"], "window": {"w": 3, "n": 1, "ok": false, "why": "horizon 4 too short for celeration: a point of 3 leaves 1 points, fewer than 12"}, "profile": {"shape": "deliverables", "lag_points": 1, "reversible": false}, "config": {"strategy_every": 3, "method_gap": 3, "control_gap": 1, "risk_sweep_every": 1, "checker": "submissions", "checker_every": 2, "full_audits": 4}}
+{"t": 1796093153.5669348, "period": 1, "event": "escalation", "kind": "preflight", "text": "horizon too short for celeration; level charts only"}
+{"t": 1796093153.5670276, "period": 1, "event": "measure", "chart_signals": [], "progress": []}
+{"t": 1796093153.567412, "period": 1, "event": "started", "id": "A-001", "kind": "audit", "branch": "audit", "trigger": "1 of 4"}
+{"t": 1796093153.567765, "period": 1, "event": "started", "id": "O-001", "kind": "organizer", "branch": "organization", "trigger": "1 of 4"}
+{"t": 1796093180.2130804, "period": 2, "event": "organizer", "id": "O-001", "branch": "organization", "started_period": 1, "cost": 0.00315744, "turns": 7}
+{"t": 1796093180.2135272, "period": 2, "event": "measure", "chart_signals": [], "progress": []}
+{"t": 1796093201.6513755, "period": 3, "event": "measure", "chart_signals": [], "progress": []}
+{"t": 1796093220.030939, "period": 4, "event": "measure", "chart_signals": [], "progress": []}

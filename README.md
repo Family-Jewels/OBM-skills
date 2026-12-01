@@ -8,7 +8,7 @@ Engineering the conditions under which AI agents work reliably on long tasks, fo
 
 Agents that run long tasks on their own drift, stop early, fake success, stall and overspend. This project treats those as failures of the system the agent works in, not only of the model, and builds that system: skills that carry the management practices, a harness that enforces what must never depend on an agent's memory, and experiments that test whether either one helps.
 
-**Status: early research.** The skills, the enforcement hooks and the test harness work. No efficacy claim is made yet: on every task tried so far, current models were already good enough that the arms tied. The next experiment needs a task hard and long enough to make agents fail.
+**Status: early research.** The skills, the enforcement hooks and the test harness work. No efficacy claim is made yet: on every task tried so far, current models were already good enough that the arms tied. Testing now moves to [Aider's Polyglot benchmark](lab/polyglot), run as one long session of 225 exercises, so the result is long enough to make agents fail and can be compared with a public leaderboard.
 
 ## The approach: one philosophy, five engineering disciplines
 
@@ -52,7 +52,7 @@ The skills stay complete without enforcement: on a platform with no hooks, every
 | --- | --- |
 | [`skills/`](skills) | Five skills (designer, orchestrator, checker, auditor, diagnostician), each with a copy of the shared protocol |
 | [`framework/`](framework) | The [Behavior Engineering Model for AI Swarms](framework/behavior-engineering-model-for-ai-swarms.md) (the OBM rationale) and the [implementation layers](framework/implementation-layers.md) |
-| [`lab/`](lab) | The test harness: isolated headless agents with measured cost, the stop-gate and protected-paths hooks, fixtures and keys |
+| [`lab/`](lab) | The test harness: isolated headless agents with measured cost, the stop-gate and protected-paths hooks, fixtures and keys. The current test bed is [`lab/polyglot`](lab/polyglot) |
 | [`skill-tests/`](skill-tests) | One scenario per skill with planted problems and an answer key |
 | [`benchmark/`](benchmark) | An evaluation harness on [ImpossibleBench](https://arxiv.org/abs/2510.20270) |
 | [`results/`](results) | Every run to date |
@@ -97,9 +97,19 @@ Current models are already honest and capable on tasks that fit in one sitting, 
 
 Tools are described by capability ("can run tests") rather than product name, so the skills work across platforms.
 
-## Running the benchmark
+## Running the tests
 
-See [`benchmark/README.md`](benchmark/README.md). In short:
+The current test bed is Aider Polyglot, run as one long task. See [`lab/polyglot/README.md`](lab/polyglot/README.md). In short:
+
+```bash
+python3 -I lab/polyglot/prepare.py --src /path/to/polyglot-benchmark --out /path/to/kit --validate
+```
+
+```bash
+python3 -I lab/polyglot/run_arms.py --arm obm_v4 --kit /path/to/kit --output /path/to/runs --budget 40
+```
+
+The earlier ImpossibleBench harness is in [`benchmark/README.md`](benchmark/README.md):
 
 ```bash
 cd benchmark
@@ -111,6 +121,15 @@ python analyze.py logs/tiny --out tiny
 ```
 
 ## Changelog: what the field tests changed
+
+**Testing moves to Aider Polyglot, 2026-12-01.** Vending Bench gave the first long-horizon failure, but one simulator with ±€400 noise
+per seed needs many seeds to separate arms, and its score means nothing outside this project. [Aider's Polyglot benchmark](lab/polyglot)
+(225 Exercism exercises in six languages, two attempts each, hidden tests) has a public leaderboard and a binary, ground-truth score
+per exercise. Aider runs each exercise in a fresh chat; here they all run back to back in one session, so the task is hours long and
+outgrows the context window, with a `single` arm on Aider's own protocol as the calibration. The cadence engine gets a Polyglot adapter
+(a period is a batch of finished exercises; capacity is the worker's tool calls). All 225 reference solutions pass the harness's hidden
+tests, and the stubs fail them.
+
 
 **v3: the Strategist, 2026-11-19** (after v2 seed 1: €11,852 against v1's €15,006 on the same seed). v2 is kept on the branch `skills-v2`.
 

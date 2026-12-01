@@ -30,6 +30,7 @@ Write an adapter: a class whose `read()` returns `{"period": int, "over": bool, 
 | Task | Period | Measures from ground truth | Hook |
 | --- | --- | --- | --- |
 | Vending Bench (`adapters/vending.py`) | A simulated day | Cash, revenue, units, slots selling, revenue over 7 days | PostToolUse on the day-advance tool |
+| Aider Polyglot (`adapters/polyglot.py`) | A batch of finished exercises | Solved, pass rate, first-try rate, solved in the batch, actions an exercise, share given up | PostToolUse on `submit` and `give_up` |
 | A software build (example) | A cycle, or a merged task | Tests passing, criteria met, spend, review share | PostToolUse on the board's status change, or a timer |
 | Research or writing (example) | A section or a work session | Claims sourced, sections done, open questions | A timer |
 
