@@ -1,0 +1,1591 @@
+{
+ "total": 225,
+ "batch": 5,
+ "exercises": {
+  "javascript/beer-song": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141685.6942902,
+   "finished": 1796141694.8301334,
+   "seq": 1
+  },
+  "rust/nucleotide-codons": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141698.459303,
+   "finished": 1796141718.2642891,
+   "seq": 2
+  },
+  "go/react": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141723.0634015,
+   "finished": 1796141737.6656091,
+   "seq": 3
+  },
+  "python/pov": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796141742.8328106,
+   "finished": 1796141760.1622226,
+   "seq": 4
+  },
+  "cpp/sublist": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796141764.8192966,
+   "finished": 1796141787.2982135,
+   "seq": 5
+  },
+  "java/kindergarten-garden": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141791.7048585,
+   "finished": 1796141798.4606745,
+   "seq": 6
+  },
+  "cpp/yacht": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141802.2333684,
+   "finished": 1796141824.3121867,
+   "seq": 7
+  },
+  "python/rest-api": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796141828.6961894,
+   "finished": 1796141850.9222186,
+   "seq": 8
+  },
+  "java/mazy-mice": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796141859.1526892,
+   "finished": 1796141895.904955,
+   "seq": 9
+  },
+  "javascript/parallel-letter-frequency": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141900.22053,
+   "finished": 1796141907.7703254,
+   "seq": 10
+  },
+  "go/robot-simulator": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796141912.1758904,
+   "finished": 1796141956.7925549,
+   "seq": 11
+  },
+  "rust/simple-cipher": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141962.2742965,
+   "finished": 1796141978.375556,
+   "seq": 12
+  },
+  "rust/pig-latin": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141983.093074,
+   "finished": 1796141992.246315,
+   "seq": 13
+  },
+  "javascript/variable-length-quantity": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796141996.1489725,
+   "finished": 1796142003.7498255,
+   "seq": 14
+  },
+  "java/ocr-numbers": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142008.3632476,
+   "finished": 1796142030.1258838,
+   "seq": 15
+  },
+  "python/zipper": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142034.3757563,
+   "finished": 1796142051.48998,
+   "seq": 16
+  },
+  "cpp/grade-school": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142055.0247881,
+   "finished": 1796142070.9725053,
+   "seq": 17
+  },
+  "go/palindrome-products": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142074.7220626,
+   "finished": 1796142091.9844973,
+   "seq": 18
+  },
+  "rust/scale-generator": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142098.3100915,
+   "finished": 1796142129.1275346,
+   "seq": 19
+  },
+  "cpp/gigasecond": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142135.7488017,
+   "finished": 1796142167.9095736,
+   "seq": 20
+  },
+  "java/palindrome-products": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142172.8215158,
+   "finished": 1796142187.5981028,
+   "seq": 21
+  },
+  "go/paasio": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142196.274167,
+   "finished": 1796142208.1366239,
+   "seq": 22
+  },
+  "javascript/killer-sudoku-helper": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142212.5199172,
+   "finished": 1796142223.4407742,
+   "seq": 23
+  },
+  "python/poker": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142227.634198,
+   "finished": 1796142233.9466112,
+   "seq": 24
+  },
+  "python/zebra-puzzle": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142237.5982637,
+   "finished": 1796142246.6900733,
+   "seq": 25
+  },
+  "rust/alphametics": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142250.5480237,
+   "finished": 1796142260.3509536,
+   "seq": 26
+  },
+  "cpp/spiral-matrix": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142264.8668778,
+   "finished": 1796142274.8967547,
+   "seq": 27
+  },
+  "java/change": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142282.4761295,
+   "finished": 1796142291.088971,
+   "seq": 28
+  },
+  "go/sublist": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142295.7680187,
+   "finished": 1796142300.1173162,
+   "seq": 29
+  },
+  "javascript/state-of-tic-tac-toe": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142304.1420562,
+   "finished": 1796142314.4505029,
+   "seq": 30
+  },
+  "java/word-search": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142319.2361145,
+   "finished": 1796142330.909091,
+   "seq": 31
+  },
+  "cpp/allergies": {
+   "status": "given up",
+   "attempts": 0,
+   "opened": 1796142334.7503312,
+   "reason": "session ended unfinished (harness)",
+   "finished": 1796142356.0933797,
+   "seq": 32
+  },
+  "rust/poker": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142357.2461295,
+   "finished": 1796142369.765003,
+   "seq": 33
+  },
+  "go/octal": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142373.9086728,
+   "finished": 1796142387.09795,
+   "seq": 34
+  },
+  "javascript/food-chain": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142393.499992,
+   "finished": 1796142412.9456105,
+   "seq": 35
+  },
+  "python/tree-building": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142416.597051,
+   "finished": 1796142431.9706805,
+   "seq": 36
+  },
+  "cpp/clock": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142436.2610393,
+   "finished": 1796142450.8178833,
+   "seq": 37
+  },
+  "go/forth": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142457.2848675,
+   "finished": 1796142485.0303977,
+   "seq": 38
+  },
+  "python/hangman": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142489.3957353,
+   "finished": 1796142503.8634067,
+   "seq": 39
+  },
+  "java/book-store": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142507.932056,
+   "finished": 1796142518.6662433,
+   "seq": 40
+  },
+  "javascript/bowling": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142522.8533583,
+   "finished": 1796142543.5507898,
+   "seq": 41
+  },
+  "rust/grade-school": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142547.8297684,
+   "finished": 1796142554.9264014,
+   "seq": 42
+  },
+  "python/grep": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142559.3777206,
+   "finished": 1796142570.2639124,
+   "seq": 43
+  },
+  "rust/two-bucket": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142574.7917705,
+   "finished": 1796142591.2137601,
+   "seq": 44
+  },
+  "go/counter": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142595.1443355,
+   "finished": 1796142611.48388,
+   "seq": 45
+  },
+  "javascript/wordy": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142615.3046296,
+   "finished": 1796142629.6862786,
+   "seq": 46
+  },
+  "java/resistor-color-trio": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142633.7290933,
+   "finished": 1796142639.6742334,
+   "seq": 47
+  },
+  "cpp/zebra-puzzle": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142643.8159704,
+   "finished": 1796142674.6321394,
+   "seq": 48
+  },
+  "python/bottle-song": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142679.3003848,
+   "finished": 1796142684.9544296,
+   "seq": 49
+  },
+  "cpp/queen-attack": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142689.0501957,
+   "finished": 1796142707.8296225,
+   "seq": 50
+  },
+  "javascript/palindrome-products": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142714.627894,
+   "finished": 1796142733.1826448,
+   "seq": 51
+  },
+  "java/twelve-days": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142736.9336128,
+   "finished": 1796142746.1385388,
+   "seq": 52
+  },
+  "rust/say": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142749.735256,
+   "finished": 1796142759.1235023,
+   "seq": 53
+  },
+  "go/dnd-character": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142762.8831015,
+   "finished": 1796142767.630598,
+   "seq": 54
+  },
+  "rust/forth": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142771.5815303,
+   "finished": 1796142812.3704276,
+   "seq": 55
+  },
+  "cpp/knapsack": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142819.8881881,
+   "finished": 1796142839.3820927,
+   "seq": 56
+  },
+  "python/variable-length-quantity": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142843.7655618,
+   "finished": 1796142847.9674945,
+   "seq": 57
+  },
+  "go/connect": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142851.5965238,
+   "finished": 1796142881.2696998,
+   "seq": 58
+  },
+  "javascript/meetup": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142889.7733932,
+   "finished": 1796142896.4230464,
+   "seq": 59
+  },
+  "java/custom-set": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142900.556356,
+   "finished": 1796142917.5799372,
+   "seq": 60
+  },
+  "cpp/dnd-character": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142921.8336804,
+   "finished": 1796142956.9494565,
+   "seq": 61
+  },
+  "go/transpose": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796142960.9333217,
+   "finished": 1796142966.4377825,
+   "seq": 62
+  },
+  "rust/dot-dsl": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796142970.0859487,
+   "finished": 1796142995.0948784,
+   "seq": 63
+  },
+  "java/go-counting": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796142999.5314128,
+   "finished": 1796143022.987256,
+   "seq": 64
+  },
+  "python/robot-name": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143029.552387,
+   "finished": 1796143033.7454584,
+   "seq": 65
+  },
+  "javascript/book-store": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143037.4956784,
+   "finished": 1796143046.7559562,
+   "seq": 66
+  },
+  "rust/xorcism": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143051.3787577,
+   "finished": 1796143071.7396436,
+   "seq": 67
+  },
+  "javascript/zipper": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143076.1918788,
+   "finished": 1796143091.3685224,
+   "seq": 68
+  },
+  "java/forth": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796143095.3979886,
+   "finished": 1796143127.1324127,
+   "seq": 69
+  },
+  "cpp/perfect-numbers": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143134.3195643,
+   "finished": 1796143151.1227314,
+   "seq": 70
+  },
+  "go/bowling": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143154.916337,
+   "finished": 1796143173.994906,
+   "seq": 71
+  },
+  "python/dominoes": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143178.475342,
+   "finished": 1796143184.2669086,
+   "seq": 72
+  },
+  "javascript/scale-generator": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143188.586517,
+   "finished": 1796143199.167955,
+   "seq": 73
+  },
+  "java/phone-number": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143204.2999494,
+   "finished": 1796143213.2779763,
+   "seq": 74
+  },
+  "rust/gigasecond": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143217.3793724,
+   "finished": 1796143222.7918262,
+   "seq": 75
+  },
+  "python/bowling": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143226.9962194,
+   "finished": 1796143251.6483207,
+   "seq": 76
+  },
+  "go/pov": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143256.3427343,
+   "finished": 1796143274.069295,
+   "seq": 77
+  },
+  "cpp/parallel-letter-frequency": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143278.512618,
+   "finished": 1796143308.1749558,
+   "seq": 78
+  },
+  "cpp/all-your-base": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143312.844941,
+   "finished": 1796143343.7051044,
+   "seq": 79
+  },
+  "javascript/alphametics": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143347.6408114,
+   "finished": 1796143359.5774355,
+   "seq": 80
+  },
+  "go/error-handling": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143363.6870885,
+   "finished": 1796143376.5059364,
+   "seq": 81
+  },
+  "python/affine-cipher": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143381.4919488,
+   "finished": 1796143385.5632715,
+   "seq": 82
+  },
+  "rust/fizzy": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143389.3820043,
+   "finished": 1796143411.4742625,
+   "seq": 83
+  },
+  "java/bank-account": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796143415.8160262,
+   "finished": 1796143434.5531023,
+   "seq": 84
+  },
+  "javascript/react": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796143441.6654553,
+   "finished": 1796143460.126465,
+   "seq": 85
+  },
+  "go/book-store": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143467.2388484,
+   "finished": 1796143474.4501343,
+   "seq": 86
+  },
+  "python/beer-song": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143478.654916,
+   "finished": 1796143484.483587,
+   "seq": 87
+  },
+  "rust/book-store": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143488.060115,
+   "finished": 1796143501.4807663,
+   "seq": 88
+  },
+  "cpp/crypto-square": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796143505.7817445,
+   "finished": 1796143537.6242387,
+   "seq": 89
+  },
+  "java/circular-buffer": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143545.4802523,
+   "finished": 1796143569.7801774,
+   "seq": 90
+  },
+  "java/satellite": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143574.2955973,
+   "finished": 1796143584.6211865,
+   "seq": 91
+  },
+  "javascript/ledger": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143588.4822786,
+   "finished": 1796143609.7627027,
+   "seq": 92
+  },
+  "rust/robot-name": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143614.657683,
+   "finished": 1796143626.894396,
+   "seq": 93
+  },
+  "cpp/space-age": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143631.2867818,
+   "finished": 1796143646.4327877,
+   "seq": 94
+  },
+  "python/scale-generator": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143650.131585,
+   "finished": 1796143659.5801134,
+   "seq": 95
+  },
+  "go/bottle-song": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143663.7718048,
+   "finished": 1796143670.7614186,
+   "seq": 96
+  },
+  "go/trinary": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143674.5332615,
+   "finished": 1796143685.8289187,
+   "seq": 97
+  },
+  "java/rational-numbers": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796143690.537657,
+   "finished": 1796143749.197191,
+   "seq": 98
+  },
+  "python/paasio": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796143758.2704775,
+   "finished": 1796143798.7092652,
+   "seq": 99
+  },
+  "rust/react": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143807.3240006,
+   "finished": 1796143842.9055986,
+   "seq": 100
+  },
+  "cpp/complex-numbers": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143847.4363027,
+   "finished": 1796143871.0920691,
+   "seq": 101
+  },
+  "javascript/bottle-song": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143875.3513339,
+   "finished": 1796143882.9732008,
+   "seq": 102
+  },
+  "go/variable-length-quantity": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143886.944393,
+   "finished": 1796143892.59549,
+   "seq": 103
+  },
+  "rust/word-count": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143896.280067,
+   "finished": 1796143903.581948,
+   "seq": 104
+  },
+  "python/go-counting": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143907.4582071,
+   "finished": 1796143921.1226683,
+   "seq": 105
+  },
+  "javascript/complex-numbers": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143925.4453464,
+   "finished": 1796143933.2352307,
+   "seq": 106
+  },
+  "cpp/kindergarten-garden": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796143937.3251789,
+   "finished": 1796143974.3150046,
+   "seq": 107
+  },
+  "java/pythagorean-triplet": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143978.9377804,
+   "finished": 1796143988.5939665,
+   "seq": 108
+  },
+  "rust/parallel-letter-frequency": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796143993.4222553,
+   "finished": 1796144002.3936481,
+   "seq": 109
+  },
+  "javascript/space-age": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144006.165272,
+   "finished": 1796144010.3187194,
+   "seq": 110
+  },
+  "go/dominoes": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144013.951998,
+   "finished": 1796144026.16077,
+   "seq": 111
+  },
+  "java/ledger": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144030.5042014,
+   "finished": 1796144056.7786186,
+   "seq": 112
+  },
+  "cpp/robot-name": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144061.9932983,
+   "finished": 1796144106.3015428,
+   "seq": 113
+  },
+  "python/list-ops": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144111.7424781,
+   "finished": 1796144122.5009162,
+   "seq": 114
+  },
+  "javascript/phone-number": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144126.8985038,
+   "finished": 1796144137.639737,
+   "seq": 115
+  },
+  "java/connect": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144142.3446743,
+   "finished": 1796144152.622013,
+   "seq": 116
+  },
+  "go/tree-building": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144157.19127,
+   "finished": 1796144169.1754246,
+   "seq": 117
+  },
+  "cpp/linked-list": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144174.3283803,
+   "finished": 1796144196.214211,
+   "seq": 118
+  },
+  "rust/luhn-from": {
+   "status": "given up",
+   "attempts": 0,
+   "opened": 1796144200.7865477,
+   "reason": "session ended unfinished (harness)",
+   "finished": 1796144218.4307978,
+   "seq": 119
+  },
+  "python/two-bucket": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144220.0268087,
+   "finished": 1796144233.055539,
+   "seq": 120
+  },
+  "go/poker": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796144237.272668,
+   "finished": 1796144256.4576743,
+   "seq": 121
+  },
+  "javascript/house": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796144262.5238745,
+   "finished": 1796144307.9433532,
+   "seq": 122
+  },
+  "python/proverb": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144314.635861,
+   "finished": 1796144321.6063519,
+   "seq": 123
+  },
+  "java/all-your-base": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144325.5905032,
+   "finished": 1796144341.2324984,
+   "seq": 124
+  },
+  "rust/ocr-numbers": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144348.2683651,
+   "finished": 1796144360.3508742,
+   "seq": 125
+  },
+  "cpp/meetup": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796144364.6634142,
+   "finished": 1796144400.7431529,
+   "seq": 126
+  },
+  "go/pig-latin": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144405.643246,
+   "finished": 1796144424.9653835,
+   "seq": 127
+  },
+  "java/variable-length-quantity": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144429.1760745,
+   "finished": 1796144449.204947,
+   "seq": 128
+  },
+  "python/sgf-parsing": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144454.0021307,
+   "finished": 1796144474.5821881,
+   "seq": 129
+  },
+  "rust/macros": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144477.9678154,
+   "finished": 1796144482.2777681,
+   "seq": 130
+  },
+  "javascript/forth": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144486.648719,
+   "finished": 1796144509.8353424,
+   "seq": 131
+  },
+  "cpp/binary-search-tree": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796144514.5864005,
+   "finished": 1796144545.073332,
+   "seq": 132
+  },
+  "rust/decimal": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144552.0351171,
+   "finished": 1796144585.2888472,
+   "seq": 133
+  },
+  "java/affine-cipher": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144589.6620631,
+   "finished": 1796144601.2442243,
+   "seq": 134
+  },
+  "cpp/diamond": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144605.7742267,
+   "finished": 1796144632.3149612,
+   "seq": 135
+  },
+  "javascript/transpose": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144636.2776403,
+   "finished": 1796144648.498041,
+   "seq": 136
+  },
+  "python/react": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144652.471076,
+   "finished": 1796144664.0107465,
+   "seq": 137
+  },
+  "go/scale-generator": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144667.8185906,
+   "finished": 1796144686.6230361,
+   "seq": 138
+  },
+  "rust/acronym": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144690.9273891,
+   "finished": 1796144702.5393765,
+   "seq": 139
+  },
+  "java/simple-linked-list": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144706.4904442,
+   "finished": 1796144719.7686238,
+   "seq": 140
+  },
+  "cpp/bank-account": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144723.8690777,
+   "finished": 1796144748.477956,
+   "seq": 141
+  },
+  "python/simple-linked-list": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144752.9596798,
+   "finished": 1796144761.4662228,
+   "seq": 142
+  },
+  "go/food-chain": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796144765.919223,
+   "finished": 1796144787.7416677,
+   "seq": 143
+  },
+  "javascript/ocr-numbers": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144794.3416483,
+   "finished": 1796144808.96125,
+   "seq": 144
+  },
+  "cpp/phone-number": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144813.0664794,
+   "finished": 1796144834.337115,
+   "seq": 145
+  },
+  "go/simple-linked-list": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796144838.555167,
+   "finished": 1796144852.2470446,
+   "seq": 146
+  },
+  "python/phone-number": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144856.9164665,
+   "finished": 1796144865.410435,
+   "seq": 147
+  },
+  "java/two-bucket": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144869.397574,
+   "finished": 1796144887.8210258,
+   "seq": 148
+  },
+  "rust/bowling": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144893.1051815,
+   "finished": 1796144919.525314,
+   "seq": 149
+  },
+  "javascript/promises": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796144924.235591,
+   "finished": 1796144953.2262528,
+   "seq": 150
+  },
+  "go/matrix": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144960.9429934,
+   "finished": 1796144969.4765723,
+   "seq": 151
+  },
+  "python/food-chain": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796144974.0445156,
+   "finished": 1796144983.6690238,
+   "seq": 152
+  },
+  "cpp/circular-buffer": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796144990.8370466,
+   "finished": 1796145010.82463,
+   "seq": 153
+  },
+  "java/transpose": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145015.2287493,
+   "finished": 1796145024.9925053,
+   "seq": 154
+  },
+  "javascript/list-ops": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145029.1708374,
+   "finished": 1796145049.677941,
+   "seq": 155
+  },
+  "rust/grep": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145053.6588137,
+   "finished": 1796145061.9551692,
+   "seq": 156
+  },
+  "java/food-chain": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145066.7302728,
+   "finished": 1796145082.6052065,
+   "seq": 157
+  },
+  "rust/wordy": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145086.526135,
+   "finished": 1796145099.004412,
+   "seq": 158
+  },
+  "python/transpose": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145103.83084,
+   "finished": 1796145111.2238257,
+   "seq": 159
+  },
+  "go/ledger": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145115.2927582,
+   "finished": 1796145149.5802279,
+   "seq": 160
+  },
+  "javascript/word-search": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145155.3817825,
+   "finished": 1796145175.3294382,
+   "seq": 161
+  },
+  "go/kindergarten-garden": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796145179.8756335,
+   "finished": 1796145205.260698,
+   "seq": 162
+  },
+  "python/connect": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145213.2143772,
+   "finished": 1796145220.9147036,
+   "seq": 163
+  },
+  "java/tree-building": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145225.163488,
+   "finished": 1796145234.0346727,
+   "seq": 164
+  },
+  "rust/doubly-linked-list": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145238.3035095,
+   "finished": 1796145290.152312,
+   "seq": 165
+  },
+  "javascript/rectangles": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145295.6568506,
+   "finished": 1796145307.5189137,
+   "seq": 166
+  },
+  "java/house": {
+   "status": "given up",
+   "attempts": 1,
+   "opened": 1796145312.2447557,
+   "reason": "session ended unfinished (harness)",
+   "finished": 1796145360.2117949,
+   "seq": 167
+  },
+  "rust/accumulate": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145361.3950646,
+   "finished": 1796145367.4827812,
+   "seq": 168
+  },
+  "go/word-search": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145371.553618,
+   "finished": 1796145384.5474722,
+   "seq": 169
+  },
+  "python/book-store": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145388.5565763,
+   "finished": 1796145402.5197747,
+   "seq": 170
+  },
+  "javascript/tournament": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145407.0874848,
+   "finished": 1796145417.4449172,
+   "seq": 171
+  },
+  "rust/variable-length-quantity": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145421.5856252,
+   "finished": 1796145426.7676647,
+   "seq": 172
+  },
+  "java/series": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145431.203111,
+   "finished": 1796145451.6940286,
+   "seq": 173
+  },
+  "go/crypto-square": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145456.3961298,
+   "finished": 1796145463.9949143,
+   "seq": 174
+  },
+  "python/forth": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796145468.2186103,
+   "finished": 1796145491.4807925,
+   "seq": 175
+  },
+  "javascript/go-counting": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796145502.330679,
+   "finished": 1796145522.5876002,
+   "seq": 176
+  },
+  "go/markdown": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145529.8063364,
+   "finished": 1796145567.0500836,
+   "seq": 177
+  },
+  "python/wordy": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145572.6382859,
+   "finished": 1796145583.6696882,
+   "seq": 178
+  },
+  "javascript/triangle": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145587.7810411,
+   "finished": 1796145593.9264975,
+   "seq": 179
+  },
+  "java/poker": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145597.9114206,
+   "finished": 1796145615.631772,
+   "seq": 180
+  },
+  "python/grade-school": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145620.7977505,
+   "finished": 1796145629.2571707,
+   "seq": 181
+  },
+  "go/wordy": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145633.241204,
+   "finished": 1796145641.5041823,
+   "seq": 182
+  },
+  "java/bowling": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796145645.8635998,
+   "finished": 1796145673.1286976,
+   "seq": 183
+  },
+  "javascript/rest-api": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145682.0326734,
+   "finished": 1796145703.7233546,
+   "seq": 184
+  },
+  "javascript/queen-attack": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796145708.1782732,
+   "finished": 1796145719.8473809,
+   "seq": 185
+  },
+  "go/say": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145726.2048097,
+   "finished": 1796145731.7736323,
+   "seq": 186
+  },
+  "python/dot-dsl": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796145736.084097,
+   "finished": 1796145764.9071991,
+   "seq": 187
+  },
+  "java/zipper": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145772.8753972,
+   "finished": 1796145792.3136482,
+   "seq": 188
+  },
+  "javascript/two-bucket": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145797.657129,
+   "finished": 1796145818.9049785,
+   "seq": 189
+  },
+  "go/hexadecimal": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796145823.6849053,
+   "finished": 1796145847.3075416,
+   "seq": 190
+  },
+  "python/pig-latin": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145854.9855592,
+   "finished": 1796145868.0305583,
+   "seq": 191
+  },
+  "java/queen-attack": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796145872.5474002,
+   "finished": 1796145885.450117,
+   "seq": 192
+  },
+  "javascript/grade-school": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145893.429352,
+   "finished": 1796145907.91037,
+   "seq": 193
+  },
+  "go/protein-translation": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145912.481142,
+   "finished": 1796145920.4870694,
+   "seq": 194
+  },
+  "java/bottle-song": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145925.4869108,
+   "finished": 1796145934.0555866,
+   "seq": 195
+  },
+  "javascript/pig-latin": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145937.919225,
+   "finished": 1796145948.2779036,
+   "seq": 196
+  },
+  "go/alphametics": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145952.357076,
+   "finished": 1796145963.6939764,
+   "seq": 197
+  },
+  "java/wordy": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796145967.7859232,
+   "finished": 1796145989.7047524,
+   "seq": 198
+  },
+  "go/two-bucket": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796145994.1645544,
+   "finished": 1796146021.1542606,
+   "seq": 199
+  },
+  "java/sgf-parsing": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796146025.6829085,
+   "finished": 1796146061.6261797,
+   "seq": 200
+  },
+  "javascript/resistor-color-trio": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146069.1659472,
+   "finished": 1796146084.7824447,
+   "seq": 201
+  },
+  "javascript/binary": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146089.1004698,
+   "finished": 1796146096.2807205,
+   "seq": 202
+  },
+  "java/pig-latin": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146100.4712749,
+   "finished": 1796146110.9937515,
+   "seq": 203
+  },
+  "go/zebra-puzzle": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146115.592584,
+   "finished": 1796146128.2647066,
+   "seq": 204
+  },
+  "javascript/rational-numbers": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146132.3171318,
+   "finished": 1796146154.776014,
+   "seq": 205
+  },
+  "go/beer-song": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146159.1958637,
+   "finished": 1796146172.6431897,
+   "seq": 206
+  },
+  "java/dominoes": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146177.1168845,
+   "finished": 1796146190.899896,
+   "seq": 207
+  },
+  "java/protein-translation": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146195.8974335,
+   "finished": 1796146207.297267,
+   "seq": 208
+  },
+  "javascript/grep": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146211.8536613,
+   "finished": 1796146222.1432416,
+   "seq": 209
+  },
+  "javascript/zebra-puzzle": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146226.4861772,
+   "finished": 1796146237.0100813,
+   "seq": 210
+  },
+  "java/zebra-puzzle": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146241.2837224,
+   "finished": 1796146258.6676388,
+   "seq": 211
+  },
+  "java/hangman": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796146262.567851,
+   "finished": 1796146291.4111137,
+   "seq": 212
+  },
+  "javascript/say": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146299.0441408,
+   "finished": 1796146311.9670794,
+   "seq": 213
+  },
+  "java/react": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146316.794438,
+   "finished": 1796146340.4385502,
+   "seq": 214
+  },
+  "javascript/connect": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146345.3232315,
+   "finished": 1796146355.1600437,
+   "seq": 215
+  },
+  "javascript/robot-name": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146359.9021504,
+   "finished": 1796146372.3793707,
+   "seq": 216
+  },
+  "java/alphametics": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146376.7340777,
+   "finished": 1796146387.9743097,
+   "seq": 217
+  },
+  "java/state-of-tic-tac-toe": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796146392.1020877,
+   "finished": 1796146411.1981716,
+   "seq": 218
+  },
+  "javascript/poker": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146417.9686892,
+   "finished": 1796146426.9630363,
+   "seq": 219
+  },
+  "javascript/affine-cipher": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146431.880203,
+   "finished": 1796146439.124406,
+   "seq": 220
+  },
+  "java/pov": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146443.6623309,
+   "finished": 1796146463.7009165,
+   "seq": 221
+  },
+  "javascript/sum-of-multiples": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796146467.5025997,
+   "finished": 1796146471.744298,
+   "seq": 222
+  },
+  "java/rest-api": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796146476.1303596,
+   "finished": 1796146510.4511445,
+   "seq": 223
+  },
+  "javascript/simple-linked-list": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796146514.9828548,
+   "finished": 1796146533.9895923,
+   "seq": 224
+  },
+  "javascript/twelve-days": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796146541.2703695,
+   "finished": 1796146553.5006144,
+   "seq": 225
+  }
+ },
+ "finished": 225,
+ "solved": 185,
+ "solved_first": 125,
+ "given_up": 3,
+ "over": true,
+ "started": 1796141685.0410786,
+ "period": 45
+}

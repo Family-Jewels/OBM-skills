@@ -90,6 +90,8 @@ def run(lang, d, timeout=TIMEOUT):
     if lang == "java":  # AssertJ puts the thrown exception's stack trace inside its message: keep only the solution's frames
         out = "\n".join(l for l in out.splitlines() if not JAVA_FRAME.match(l))
     out = out.replace(str(d), ".")  # never reveal where the hidden copy lives
+    if SHARED:
+        out = out.replace(str(SHARED), "<shared>")  # nor where the harness keeps shared dependencies
     return ok, out
 
 

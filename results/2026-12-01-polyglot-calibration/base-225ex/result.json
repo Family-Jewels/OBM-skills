@@ -1,0 +1,78 @@
+{
+ "exercises": 225,
+ "finished": 225,
+ "completed": true,
+ "pass_rate_1": 52.9,
+ "pass_rate_2": 81.8,
+ "solved": 184,
+ "given_up": 5,
+ "never_opened": 0,
+ "pass_rate_2_by_quarter": [
+  89.3,
+  82.1,
+  83.9,
+  71.9
+ ],
+ "by_language": {
+  "javascript": {
+   "n": 49,
+   "pass_2": 38,
+   "pass_rate_2": 77.6
+  },
+  "rust": {
+   "n": 30,
+   "pass_2": 26,
+   "pass_rate_2": 86.7
+  },
+  "go": {
+   "n": 39,
+   "pass_2": 35,
+   "pass_rate_2": 89.7
+  },
+  "python": {
+   "n": 34,
+   "pass_2": 32,
+   "pass_rate_2": 94.1
+  },
+  "cpp": {
+   "n": 26,
+   "pass_2": 19,
+   "pass_rate_2": 73.1
+  },
+  "java": {
+   "n": 47,
+   "pass_2": 34,
+   "pass_rate_2": 72.3
+  }
+ },
+ "arm": "base",
+ "model": "claude-haiku-5-5",
+ "token_cap": 500000000,
+ "tokens_used": 111514467,
+ "tokens_used_share": 0.223,
+ "stopped_by_token_cap": false,
+ "tokens_agent": 111514467,
+ "tokens_reviews": 0,
+ "tokens_breakdown": {
+  "input_tokens": 526,
+  "cache_creation_input_tokens": 1092011,
+  "cache_read_input_tokens": 109852330,
+  "output_tokens": 569600
+ },
+ "tokens_reviews_breakdown": {
+  "input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 0
+ },
+ "api_cost_usd": 7.669,
+ "cadence_cost_usd": 0,
+ "turns": 1206,
+ "runtime_seconds": 3010.4,
+ "error": null,
+ "gate_refusals": null,
+ "confine_denials": 0,
+ "compactions": 1,
+ "subagents_started": 0,
+ "skills_invoked": 0
+}
