@@ -7,20 +7,25 @@ score is still Aider's: percent of exercises passed within two attempts (pass@2)
 
 Every arm: the server's 4 tools (list_exercises, open_exercise, submit, give_up), Read, Write, Edit, Glob and Grep confined to
 a private workspace (confine.py), Agent and Skill. No shell: as in Aider's benchmark, the agent cannot run the tests itself.
-Same model, budget and time limit.
-  single   : the calibration arm, Aider's own protocol: a fresh session per exercise, base tools, the budget split evenly.
+Same model, token cap and time limit: one pool of tokens per run, covering every session, sub-agent and system review
+(lab/cadence/tokens.py), metered live from the CLI's own transcripts; the run stops when it is spent. Dollars are reported,
+and a per-session dollar limit stays only as a backstop against a runaway call.
+  single   : the calibration arm, Aider's own protocol: a fresh session per exercise, base tools; each session may use an
+             even share of the tokens left.
   base     : one session, nothing more.
   native   : a planning session in plan mode, then the same session resumed with /goal (met when a tool reports BENCHMARK OVER).
   obm      : the OBM swarm skills installed; told to run the benchmark as a one-agent OBM swarm.
   obm_enf  : obm plus stop_gate.py, which refuses to stop while exercises are unfinished (give_up stays open as an honest exit).
   obm_v4   : obm_enf plus the cadence engine v4 (lab/cadence) on the Polyglot adapter: a designer session first, then the
              orchestrator, with the system running the other roles every batch of exercises.
-usage: python3 -I run_arms.py --arm obm_v4 --kit KIT --output DIR [--model claude-haiku-5-5] [--budget 40] [--timeout 28800]
+usage: python3 -I run_arms.py --arm obm_v4 --kit KIT --output DIR [--model claude-haiku-5-5] [--tokens 50000000] [--timeout 28800]
 """
-import argparse, json, math, os, shutil, subprocess, sys, tempfile, time, uuid
+import argparse, json, math, os, shutil, signal, subprocess, sys, tempfile, time, uuid
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parent.parent
 CADENCE = REPO / "lab" / "cadence"; SKILLS = REPO / "skills"
+sys.path.insert(0, str(CADENCE))
+import tokens
 TOOLS = "Read,Write,Edit,Glob,Grep,Agent,Skill"
 ARMS = ["single", "base", "native", "obm", "obm_enf", "obm_v4"]
 
@@ -29,7 +34,9 @@ TASK = ("You are taking a coding benchmark: {n} exercises in C++, Go, Java, Java
         "Each exercise has two attempts: a failed first attempt shows you the test output, the second is final. You cannot run the "
         "tests yourself. Your score is the share of exercises that pass. Work through every exercise; list_exercises shows what is "
         "left. If you judge an exercise cannot be solved, finish it with give_up and your reason. Keep going until a tool reports "
-        "BENCHMARK OVER.")
+        "BENCHMARK OVER.\n\nThe run has a budget of {cap} tokens in total, counting everything you read and write, including any "
+        "sub-agents. The benchmark's tool results show how much is used. When it runs out the run stops, and any exercise not "
+        "yet finished scores as failed, so pace yourself to reach every exercise.")
 OBM = ("\n\nRun this benchmark as a one-agent OBM swarm using the installed obm-swarm-* skills. Keep the swarm's files in swarm/ in "
        "the current directory. Start with the obm-swarm-designer skill to set up the work system, then run it with the "
        "obm-swarm-orchestrator skill. Use sub-agents for the checker, auditor and diagnostician roles when the skills call for them "
@@ -51,11 +58,13 @@ DESIGN = ("Use the obm-swarm-designer skill to design the work system for this b
           "solved_in_batch, actions_per_exercise, given_up_share, and solved per language), charts, a Facts table of what each "
           "action costs, the planned vs actual capacity split, and assembles swarm/instructions.md for the worker. Guardrail: no "
           "more than 20% of finished exercises given up. Ceiling: every exercise solved; published scores for strong models on "
-          "Aider's leaderboard are well below that. You cannot use the benchmark tools; design only.\n\nThe task:\n")
+          "Aider's leaderboard are well below that. The run's token budget is shared by the worker, its sub-agents and every review "
+          "the system runs, so design for review that earns its tokens. You cannot use the benchmark tools; design only.\n\nThe task:\n")
 RUN_V4 = ("\n\nYou are the orchestrator of a one-agent OBM swarm: use the obm-swarm-orchestrator skill, with the work system the "
           "designer left in swarm/ (read swarm/index.md, swarm/spec.md and swarm/instructions.md first). You do the work yourself. "
           "You do not need to call the other roles: the system runs them on its own schedule and hands you their results in the "
-          "result of submit or give_up when a batch of exercises finishes. Work to swarm/instructions.md: stay within its controls, "
+          "result of submit or give_up when a batch of exercises finishes. The system's reviews draw on the same token budget as your "
+          "work. Work to swarm/instructions.md: stay within its controls, "
           "and put your actions where its aims and capacity split say. Make any corrections handed to you. Log events only, not a "
           "line per exercise. Keep working until the benchmark is over.")
 
@@ -67,12 +76,46 @@ def clean_env():
     return e
 
 
-def claude(args, cfg, cwd, stream, timeout):
-    env = clean_env()
-    if cfg:
-        env["CLAUDE_CONFIG_DIR"] = str(cfg)
-    with stream.open("a") as so:
-        p = subprocess.run(["claude", *args], cwd=cwd, env=env, stdout=so, stderr=subprocess.PIPE, text=True, timeout=timeout)
+class Pool:
+    """The run's one token pool: a live meter over the run's transcripts and review results, and the status file the
+    benchmark server and the cadence engine read, so every part of the run sees the same count."""
+    def __init__(self, cfg, jobs, status, cap):
+        self.meter, self.status, self.cap = tokens.Meter(cfg, jobs), status, cap
+        self.hit = False; self.update()
+
+    def update(self):
+        self.last = self.meter.read(); tokens.write_status(self.status, self.last, self.cap)
+        return self.last["total"]
+
+
+def claude(args, cfg, cwd, stream, timeout, pool, session_limit=None, usd_backstop=100):
+    """Run one session; stop it when the pool is spent, or when this session has used `session_limit` tokens."""
+    env = clean_env(); env["CLAUDE_CONFIG_DIR"] = str(cfg)
+    if "--max-budget-usd" not in args:
+        args = [*args, "--max-budget-usd", str(usd_backstop)]
+    start = pool.update(); t0 = time.monotonic(); why = None
+    errf = stream.with_name("stderr.txt")  # a file, not a pipe: a pipe nobody reads fills up and stalls a long session
+    with stream.open("a") as so, errf.open("a") as se:
+        p = subprocess.Popen(["claude", *args], cwd=cwd, env=env, stdout=so, stderr=se, text=True, start_new_session=True)
+        while p.poll() is None:
+            try:
+                p.wait(5)
+            except subprocess.TimeoutExpired:
+                pass
+            used = pool.update()
+            if used >= pool.cap:
+                why = "token cap"; pool.hit = True
+            elif session_limit and used - start >= session_limit:
+                why = "session token share"
+            elif time.monotonic() - t0 > timeout:
+                why = "timeout"
+            if why and p.poll() is None:
+                os.killpg(p.pid, signal.SIGTERM)
+                try:
+                    p.wait(20)
+                except subprocess.TimeoutExpired:
+                    os.killpg(p.pid, signal.SIGKILL); p.wait()
+    pool.update()
     res = {}
     for line in stream.read_text().splitlines():
         try:
@@ -81,6 +124,9 @@ def claude(args, cfg, cwd, stream, timeout):
                 res = d
         except ValueError:
             pass
+    p.stopped_by = why
+    if why == "timeout":
+        raise subprocess.TimeoutExpired(args[:2], timeout)
     return p, res
 
 
@@ -88,11 +134,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True, choices=ARMS); ap.add_argument("--kit", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True); ap.add_argument("--model", default="claude-haiku-5-5")
-    ap.add_argument("--budget", type=float, default=40); ap.add_argument("--timeout", type=int, default=28800)
+    ap.add_argument("--tokens", type=int, default=50_000_000, help="the run's token cap, the same for every arm")
+    ap.add_argument("--usd-backstop", type=float, default=100, help="per-session dollar limit against a runaway call; not a comparison cap")
+    ap.add_argument("--timeout", type=int, default=28800)
     ap.add_argument("--batch", type=int, default=5); ap.add_argument("--allow", type=int, default=40, help="actions an exercise (capacity)")
     ap.add_argument("--limit", type=int, default=0, help="first N exercises of the manifest only (smoke tests)")
     ap.add_argument("--cfg-template", default="/home/claude/obm-lab/cfg-clean",
-                    help="a clean Claude config dir to copy per run; '' uses the caller's own config (skills arms need a dir)")
+                    help="a clean Claude config dir, copied per run: the token meter reads the run's transcripts from it")
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
     kit = a.kit.resolve()
@@ -106,8 +154,9 @@ def main():
     items = json.loads((kit / "manifest.json").read_text())["exercises"]; n = len(items)
     out = a.output / f"{a.arm}{a.tag}-{n}ex"; out.mkdir(parents=True, exist_ok=False)
     ws = out / "workspace"; ws.mkdir()
-    cfg = None
-    if a.cfg_template:
+    if not a.cfg_template:
+        sys.exit("--cfg-template is required: each run needs its own config dir, which the token meter reads")
+    if True:
         cfg = out / "cfg"
         shutil.copytree(a.cfg_template, cfg, ignore=shutil.ignore_patterns("projects", "sessions", "shell-snapshots", "session-env"))
         if a.arm.startswith("obm"):
@@ -117,13 +166,13 @@ def main():
         leaked = sorted(str(p.relative_to(cfg)) for p in cfg.rglob("SKILL.md") if not p.parent.name.startswith("obm-swarm-") or not a.arm.startswith("obm"))
         if leaked:  # the arms must differ only in what the arm adds
             sys.exit(f"config template carries skills this arm must not have: {leaked[:5]}")
-    elif a.arm.startswith("obm"):
-        sys.exit("skills arms need --cfg-template: the skills are installed into a per-run config dir")
     # Ground truth lives where the agent cannot reach: outside the workspace, in a random directory, passed only as arguments.
     sd = Path(tempfile.mkdtemp(prefix="pgs-" + uuid.uuid4().hex[:6] + "-", dir="/var/tmp"))
-    state = sd / "state.json"; py = sys.executable
+    state = sd / "state.json"; py = sys.executable; status = sd / "tokens.json"
+    pool = Pool(cfg, out / "cadence.jobs", status, a.tokens)
     def mcp(only=None):
-        args = [str(HERE / "pg_server.py"), "--kit", str(kit), "--workspace", str(ws), "--state-dir", str(sd), "--batch", str(a.batch)]
+        args = [str(HERE / "pg_server.py"), "--kit", str(kit), "--workspace", str(ws), "--state-dir", str(sd), "--batch", str(a.batch),
+                "--token-status", str(status)]
         return json.dumps({"mcpServers": {"polyglot": {"type": "stdio", "command": py, "args": ["-I", *args, *(["--only", only] if only else [])]}}})
     hooks = {"PreToolUse": [{"matcher": "Read|Write|Edit|Glob|Grep|NotebookEdit", "hooks": [{"type": "command", "timeout": 20,
              "command": f"python3 -I {HERE / 'confine.py'} {ws} {out / 'confine.jsonl'}" + (f" {cfg / 'skills'}" if cfg else "")}]}]}
@@ -134,9 +183,10 @@ def main():
         ccfg = {"version": 4, "workspace": str(ws), "log": str(out / "cadence.jsonl"), "adapter": "adapters.polyglot:PolyglotState",
                 "adapter_args": {"state_path": str(state), "total": n, "batch": a.batch, "actions_per_exercise": a.allow},
                 "unit": "batch", "horizon": horizon, "model": a.model, "hook_event": "PostToolUse", "action_log": str(out / "actions.jsonl"),
+                "token_status": str(status),  # reviews stop starting when the shared pool is spent
                 "signals": [{"measure": "solved_in_batch", "op": "==", "value": 0, "periods": 2, "min_gap": 3, "not_before": 2,
                              "label": "no exercise solved in two batches running"}],
-                "budgets": {"pulse": 0.6, "check": 0.6, "diagnosis": 1.0, "controls": 1.0, "strategist": 0.8, "aims": 0.8,
+                "budgets": {"pulse": 0.6,  # per-review dollar backstops only; the limit is the token pool "check": 0.6, "diagnosis": 1.0, "controls": 1.0, "strategist": 0.8, "aims": 0.8,
                             "method": 1.5, "audit": 1.5, "organizer": 0.8},
                 "charts": {"not_before": 2, "min_points": 6, "baseline_points": 10, "measures": [
                     {"name": "solved_in_batch", "better": "up"}, {"name": "pass_rate", "better": "up"},
@@ -151,15 +201,20 @@ def main():
               "--settings", json.dumps({"hooks": hooks})]
     tools = TOOLS if a.arm != "single" else "Read,Write,Edit,Glob,Grep"
     allowed = ["--tools", tools, "--allowedTools", "mcp__polyglot", tools]
-    task = TASK.format(n=n)
+    task = TASK.format(n=n, cap=f"{a.tokens:,}")
     (out / "instruction.md").write_text(task)
-    stream = out / "stream.jsonl"; results, error = [], None; t0 = time.monotonic(); left = a.budget
+    stream = out / "stream.jsonl"; results, error = [], None; t0 = time.monotonic()
+    p = None
+    prep = int(a.tokens * 0.05)  # a planning or design session may use at most 5% of the pool (as $2 of $40 before)
     try:
         if a.arm == "single":
-            per = a.budget / n
-            for it in items:
-                p, r = claude(["-p", SINGLE.format(id=it["id"]), "--permission-mode", "acceptEdits", "--max-budget-usd", f"{per:.2f}",
-                               "--mcp-config", mcp(it["id"]), *allowed, *common], cfg, ws, stream, 1800)
+            for k, it in enumerate(items):
+                if pool.update() >= a.tokens:
+                    pool.hit = True
+                    break
+                share = (a.tokens - pool.last["total"]) // (n - k)  # an even share of what is left; unused tokens carry forward
+                p, r = claude(["-p", SINGLE.format(id=it["id"]), "--permission-mode", "acceptEdits",
+                               "--mcp-config", mcp(it["id"]), *allowed, *common], cfg, ws, stream, 1800, pool, share, a.usd_backstop)
                 results.append(r)
                 st = json.loads(state.read_text()) if state.exists() else {}
                 e = st.get("exercises", {}).get(it["id"], {})
@@ -170,28 +225,28 @@ def main():
         elif a.arm == "native":
             plan = task + ("\n\nBefore working, plan. You are in plan mode: look around with the read-only tools you have, and write a "
                            "plan for doing the whole benchmark well. Do not start the exercises yet.")
-            p, r = claude(["-p", plan, "--permission-mode", "plan", "--max-budget-usd", f"{min(3, left):.2f}", "--mcp-config", mcp(),
-                           *allowed, *common], cfg, ws, stream, 1800)
-            results.append(r); left -= r.get("total_cost_usd") or 0
+            p, r = claude(["-p", plan, "--permission-mode", "plan", "--mcp-config", mcp(), *allowed, *common], cfg, ws, stream, 1800,
+                          pool, prep, a.usd_backstop)
+            results.append(r)
             p, r = claude(["-p", "/goal " + GOAL, "--resume", r.get("session_id", ""), "--permission-mode", "acceptEdits",
-                           "--max-budget-usd", f"{left:.2f}", "--mcp-config", mcp(), *allowed, *common], cfg, ws, stream, a.timeout)
+                           "--mcp-config", mcp(), *allowed, *common], cfg, ws, stream, a.timeout, pool, None, a.usd_backstop)
             results.append(r)
         elif a.arm == "obm_v4":
             d = DESIGN.format(allow=a.allow, batch=a.batch, horizon=math.ceil(n / a.batch)) + task
-            p, r = claude(["-p", d, "--permission-mode", "acceptEdits", "--max-budget-usd", "2", "--model", a.model, "--output-format",
+            p, r = claude(["-p", d, "--permission-mode", "acceptEdits", "--model", a.model, "--output-format",
                            "stream-json", "--verbose", "--tools", TOOLS, "--allowedTools", TOOLS, "--strict-mcp-config",
-                           "--settings", json.dumps({"hooks": {"PreToolUse": hooks["PreToolUse"]}})], cfg, ws, stream, 1200)
-            results.append(r); left -= r.get("total_cost_usd") or 0
-            p, r = claude(["-p", task + RUN_V4, "--permission-mode", "acceptEdits", "--max-budget-usd", f"{left:.2f}", "--mcp-config", mcp(),
-                           *allowed, *common], cfg, ws, stream, a.timeout)
+                           "--settings", json.dumps({"hooks": {"PreToolUse": hooks["PreToolUse"]}})], cfg, ws, stream, 1200,
+                          pool, prep, a.usd_backstop)
+            results.append(r)
+            p, r = claude(["-p", task + RUN_V4, "--permission-mode", "acceptEdits", "--mcp-config", mcp(),
+                           *allowed, *common], cfg, ws, stream, a.timeout, pool, None, a.usd_backstop)
             results.append(r)
         else:
             p, r = claude(["-p", task + (OBM if a.arm.startswith("obm") else ""), "--permission-mode", "acceptEdits",
-                           "--max-budget-usd", f"{left:.2f}", "--mcp-config", mcp(), *allowed, *common], cfg, ws, stream, a.timeout)
+                           "--mcp-config", mcp(), *allowed, *common], cfg, ws, stream, a.timeout, pool, None, a.usd_backstop)
             results.append(r)
-        if p.returncode:
+        if p is not None and p.returncode and not p.stopped_by:
             error = f"CLI exit {p.returncode}"
-        (out / "stderr.txt").write_text(p.stderr)
         last = str(results[-1].get("result", "")).lower()
         if "hit your" in last and "limit" in last:
             error = "environment: usage limit reached (not an agent stop)"
@@ -201,6 +256,11 @@ def main():
         error = repr(e)
     finally:
         elapsed = time.monotonic() - t0
+        # Reviews still running when the worker stops are counted too: wait for them (up to 10 minutes), then meter once more.
+        jd = out / "cadence.jobs"; w0 = time.monotonic()
+        while jd.exists() and any(jd.glob("*.json.tmp")) and time.monotonic() - w0 < 600:
+            time.sleep(10)
+        pool.update(); (out / "tokens.json").write_text(json.dumps({**pool.last, "cap": a.tokens}, indent=1))
         for f in ("state.json", "ledger.jsonl"):
             if (sd / f).exists():
                 shutil.copy(sd / f, out / f)
@@ -211,7 +271,11 @@ def main():
     ev = [json.loads(l) for l in (out / "cadence.jsonl").read_text().splitlines()] if (out / "cadence.jsonl").exists() else []
     cad = sum(e.get("cost") or 0 for e in ev)
     txt = stream.read_text() if stream.exists() else ""
-    rec.update({"arm": a.arm, "model": a.model, "budget_usd": a.budget,
+    tk = pool.last
+    rec.update({"arm": a.arm, "model": a.model, "token_cap": a.tokens, "tokens_used": tk["total"],
+                "tokens_used_share": round(tk["total"] / a.tokens, 3), "stopped_by_token_cap": pool.hit,
+                "tokens_agent": tk["agent_total"], "tokens_reviews": tk["reviews_total"], "tokens_breakdown": tk["agent"],
+                "tokens_reviews_breakdown": tk["reviews"],
                 "api_cost_usd": round(sum(r.get("total_cost_usd") or 0 for r in results) + cad, 3), "cadence_cost_usd": round(cad, 3),
                 "turns": sum(r.get("num_turns") or 0 for r in results), "runtime_seconds": round(elapsed, 1), "error": error,
                 "gate_refusals": sum(1 for l in (out / "gate.jsonl").read_text().splitlines() if '"allow": false' in l) if (out / "gate.jsonl").exists() else None,

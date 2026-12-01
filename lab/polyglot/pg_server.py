@@ -15,7 +15,8 @@ usage (in an MCP config): pg_server.py --kit <kit> --workspace <ws> --state-dir 
 import argparse, json, shutil, sys, time, traceback
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import pgtests
+sys.path.insert(1, str(Path(__file__).resolve().parent.parent / "cadence"))
+import pgtests, tokens
 
 AIDER_ASK = ("Use the above instructions to modify the supplied files: {files}\nDon't change the names of existing functions or "
              "classes, as they may be referenced from other code like unit tests, etc.\nOnly use standard libraries, don't suggest "
@@ -26,7 +27,8 @@ ATTEMPTS = 2
 
 
 class Bench:
-    def __init__(self, kit, ws, sd, batch, only=None):
+    def __init__(self, kit, ws, sd, batch, only=None, token_status=None):
+        self.token_status = token_status
         self.kit, self.ws, self.sd, self.batch = Path(kit), Path(ws), Path(sd), batch
         man = json.loads((self.kit / "manifest.json").read_text()); m = man["exercises"]
         if man.get("shared"):  # where prepare.py built the shared node_modules and Gradle cache
@@ -60,8 +62,13 @@ class Bench:
 
     def summary(self):
         s = self.st
-        return (f"{s['finished']} of {s['total']} exercises finished: {s['solved']} solved "
+        line = (f"{s['finished']} of {s['total']} exercises finished: {s['solved']} solved "
                 f"({s['solved_first']} on the first attempt), {s['finished'] - s['solved']} failed or given up.")
+        used, cap = tokens.read_status(self.token_status) if self.token_status else (None, None)
+        if used is not None and cap:  # every arm sees the same pacing information
+            line += (f" Tokens used: {tokens.fmt(used)} of {tokens.fmt(cap)} ({100 * used / cap:.0f}%); "
+                     "the run stops when they run out, and unfinished exercises score as failed.")
+        return line
 
     def over_note(self):
         return ("\n\nBENCHMARK OVER: every exercise is finished. " + self.summary()) if self.st["over"] else ""
@@ -192,6 +199,6 @@ def serve(bench):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--kit", required=True); ap.add_argument("--workspace", required=True); ap.add_argument("--state-dir", required=True)
-    ap.add_argument("--batch", type=int, default=5); ap.add_argument("--only")
+    ap.add_argument("--batch", type=int, default=5); ap.add_argument("--only"); ap.add_argument("--token-status")
     a = ap.parse_args()
-    serve(Bench(a.kit, a.workspace, a.state_dir, a.batch, a.only))
+    serve(Bench(a.kit, a.workspace, a.state_dir, a.batch, a.only, a.token_status))

@@ -20,7 +20,7 @@ Called by engine.py when the config has "version": 4. What changes from v3 (see 
 import hashlib, importlib, json, re, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import charts, progress, facts, profile
+import charts, progress, facts, profile, tokens
 from ledger import Ledger, parse_requests
 from engine_v2 import load_spec, preflight
 
@@ -162,7 +162,13 @@ def main(cfg, cfg_path=None):
         return f"{prefix}-{mem['n'][prefix]:03d}"
 
     def spawn(jid, kind, prompt, budget, turns, extra=None):
+        """`budget` is a per-review dollar backstop against a runaway call; the run's real limit is the shared token pool."""
         extra = extra or {}
+        if cfg.get("token_status"):  # one token pool for the whole run: reviews draw on the same cap as the worker
+            used, tcap = tokens.read_status(cfg["token_status"])
+            if used is not None and tcap and used >= tcap * cfg.get("review_token_stop", 0.97):
+                ev("skipped_token_cap", id=jid, kind=kind, used=used, cap=tcap)
+                return
         out = jobs / f"{jid}.json"
         cmd = ["claude", "-p", prompt, "--model", model, "--output-format", "json", "--max-turns", str(turns),
                "--tools", "Read,Write,Edit,Glob,Grep,Skill", "--allowedTools", "Read,Write,Edit,Glob,Grep,Skill", "--strict-mcp-config",

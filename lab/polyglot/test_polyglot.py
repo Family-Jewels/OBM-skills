@@ -27,8 +27,9 @@ def kit(root):
 def main():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t); kit(t / "kit"); ws = t / "ws"; ws.mkdir(); sd = t / "state"
+        (t / "tokens.json").write_text(json.dumps({"total": 1_500_000, "cap": 6_000_000}))
         p = subprocess.Popen([sys.executable, "-I", str(HERE / "pg_server.py"), "--kit", str(t / "kit"), "--workspace", str(ws),
-                              "--state-dir", str(sd), "--batch", "1"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+                              "--state-dir", str(sd), "--batch", "1", "--token-status", str(t / "tokens.json")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         n = [0]
         def rpc(m, params=None):
             n[0] += 1; p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": n[0], "method": m, "params": params or {}}) + "\n"); p.stdin.flush()
@@ -38,6 +39,7 @@ def main():
         assert rpc("initialize", {"protocolVersion": "2025-06-18"})["result"]["serverInfo"]["name"] == "polyglot"
         assert {x["name"] for x in rpc("tools/list")["result"]["tools"]} == {"list_exercises", "open_exercise", "submit", "give_up"}
         assert "open_exercise first" in tool("submit", exercise="python/adder-a")
+        assert "Tokens used: 1.5M of 6.0M (25%)" in tool("list_exercises")
         o = tool("open_exercise", exercise="python/adder-a")
         assert "Read-only files" in o and "types.py" in o and not (ws / "python/adder-a/adder_test.py").exists(), "tests must stay hidden"
         r = tool("submit", exercise="python/adder-a")
@@ -58,7 +60,7 @@ def main():
         rd = a.read()
         assert rd["period"] == 2 and rd["over"] and rd["measures"]["solved"] == 1 and rd["measures"]["pass_rate"] == 50.0
         assert rd["units"]["python"] == {"lang_solved": 1, "lang_finished": 2}
-    print("ok: server lifecycle, hidden tests, two attempts, read-only files, adapter")
+    print("ok: server lifecycle, hidden tests, two attempts, read-only files, token status, adapter")
 
 
 if __name__ == "__main__":

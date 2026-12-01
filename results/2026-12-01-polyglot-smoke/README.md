@@ -28,3 +28,17 @@ not the arms. Four exercises say nothing about which arm is better.
   read-only access to the run's skills folder.
 
 The `obm_v4` run here predates the last fix: it shows two confinement denials for skill files.
+
+## Token cap check
+
+Arms are now compared on one token cap per run, covering the worker, its sub-agents and every review
+([`lab/polyglot/README.md`](../../lab/polyglot/README.md)). Two runs with deliberately small caps (`token-cap/`):
+
+| Run | Cap | Used | Of which reviews | Stopped by the cap | Finished |
+| --- | --- | --- | --- | --- | --- |
+| `base`, 6 exercises | 300k | 314k | — | yes | 2 of 6 (3 never opened) |
+| `obm_v4`, 4 exercises | 3.0M | 1.24M | 332k (27%) | no | 4 of 4 |
+
+The cap stopped `base` within one model call of the limit (5% over, at this tiny cap). On `obm_v4`, the system's reviews were
+counted in the same pool, and the agents saw "Tokens used: X of Y" in each tool result. The meter matched the CLI's own
+transcripts exactly, sub-agents included.

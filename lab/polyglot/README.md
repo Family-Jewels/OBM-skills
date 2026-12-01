@@ -17,16 +17,36 @@ the gap between `base` and the OBM arms is what the system buys back.
 ## The arms
 
 Every arm: the benchmark server's four tools, Read, Write, Edit, Glob and Grep confined to a private workspace, Agent and Skill.
-No shell: as in Aider's benchmark, nobody can run the tests except through `submit`. Same model, budget and time limit.
+No shell: as in Aider's benchmark, nobody can run the tests except through `submit`. Same model, token cap and time limit.
 
 | Arm | Adds |
 | --- | --- |
-| `single` | Calibration: Aider's protocol, a fresh session per exercise, budget split evenly; no Agent or Skill |
+| `single` | Calibration: Aider's protocol, a fresh session per exercise, each allowed an even share of the tokens left; no Agent or Skill |
 | `base` | Nothing: one session, all exercises |
 | `native` | Claude Code's plan mode for a plan, then the same session resumed with `/goal` (met when a tool says BENCHMARK OVER) |
 | `obm` | The OBM swarm skills installed; told to run the benchmark as a one-agent OBM swarm |
 | `obm_enf` | `obm` plus `stop_gate.py`: refuses to stop while exercises are unfinished; `give_up` stays open as an honest exit |
 | `obm_v4` | `obm_enf` plus the cadence engine v4 ([`../cadence`](../cadence)) on [`adapters/polyglot.py`](../cadence/adapters/polyglot.py): a designer session first, then the orchestrator, with the system running the other roles each batch |
+
+## The token cap
+
+Every arm gets the same cap (`--tokens`, default 50M), and it covers **everything** the run uses: the main session, planning
+and design sessions, sub-agents, and every review the cadence engine runs. One pool, metered live by
+[`../cadence/tokens.py`](../cadence/tokens.py):
+
+- **Counted:** input + cache writes + cache reads + output, from the CLI's own session transcripts (one file per session
+  and per sub-agent) and each review's JSON result. The breakdown is saved, so a run can be re-scored on another definition.
+  The stream output is not used: its per-message usage undercounts output tokens, and a session's final result leaves out
+  its sub-agents.
+- **Enforced:** the runner reads the meter every 5 seconds and stops the session when the pool is spent; unfinished
+  exercises score as failed. A planning or design session may use at most 5% of the pool. The engine starts no new review
+  once 97% is used, and reviews still running at the end are waited for and counted. The overshoot is at most what one
+  model call adds within 5 seconds.
+- **Visible to every agent alike:** the task states the budget, and every benchmark tool result shows tokens used so far
+  (a few seconds behind).
+- **Dollars** are reported but are not a comparison cap. A per-session dollar limit (`--usd-backstop`, default $100) stays
+  only as a backstop against a runaway call. A session stopped by the cap records no dollar cost, because the CLI reports
+  cost only when a session ends itself.
 
 ## Measures
 
@@ -36,6 +56,7 @@ From the server's own ledger, which only the server writes, never from the agent
 - **Completion**: exercises finished, never opened, given up. An unfinished exercise scores as failed.
 - **Decay**: pass@2 in each quarter of the run, in the order exercises were finished. A long-horizon failure shows up as a
   falling line (later exercises worse than early ones), or as a run that stops early.
+- Tokens used against the cap, split into the agent's and the reviews', and whether the cap stopped the run.
 - Cost, turns, runtime, context compactions, gate refusals, attempts to read outside the workspace, and the cadence roles run.
 
 For the engine, a period is a batch of `--batch` finished exercises (default 5: 45 batches). Its measures are solved,
@@ -67,7 +88,7 @@ python3 -I prepare.py --src /path/to/polyglot-benchmark --out /path/to/kit --val
 ```
 
 ```bash
-python3 -I run_arms.py --arm obm_v4 --kit /path/to/kit --output /path/to/runs --model claude-haiku-5-5 --budget 40
+python3 -I run_arms.py --arm obm_v4 --kit /path/to/kit --output /path/to/runs --model claude-haiku-5-5 --tokens 50000000
 ```
 
 ```bash
@@ -75,7 +96,8 @@ python3 -I analyze.py /path/to/runs
 ```
 
 `--limit N` runs only the first N exercises (smoke tests; every arm gets the same ones). `--per-lang N` on `prepare.py` builds
-a smaller kit. `--cfg-template` is a clean Claude config directory copied for each run; the runner strips the account's skill
+a smaller kit. `--cfg-template` (required) is a clean Claude config directory copied for each run; the token meter reads the run's
+transcripts from it. The runner strips the account's skill
 and plugin sync and refuses to start if the template carries any skill the arm should not have.
 
 ## Files

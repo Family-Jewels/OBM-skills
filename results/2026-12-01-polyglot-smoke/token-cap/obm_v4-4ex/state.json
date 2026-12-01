@@ -1,0 +1,41 @@
+{
+ "total": 4,
+ "batch": 1,
+ "exercises": {
+  "javascript/beer-song": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796135081.6804833,
+   "finished": 1796135089.067728,
+   "seq": 1
+  },
+  "rust/nucleotide-codons": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796135089.7604592,
+   "finished": 1796135109.0375984,
+   "seq": 2
+  },
+  "go/react": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796135109.6489067,
+   "finished": 1796135123.5920784,
+   "seq": 3
+  },
+  "python/pov": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796135124.2882624,
+   "finished": 1796135146.3630269,
+   "seq": 4
+  }
+ },
+ "finished": 4,
+ "solved": 4,
+ "solved_first": 3,
+ "given_up": 0,
+ "over": true,
+ "started": 1796135075.9586527,
+ "period": 4
+}

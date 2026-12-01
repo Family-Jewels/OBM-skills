@@ -1,0 +1,74 @@
+{
+ "exercises": 4,
+ "finished": 4,
+ "completed": true,
+ "pass_rate_1": 75.0,
+ "pass_rate_2": 100.0,
+ "solved": 4,
+ "given_up": 0,
+ "never_opened": 0,
+ "pass_rate_2_by_quarter": null,
+ "by_language": {
+  "javascript": {
+   "n": 1,
+   "pass_2": 1,
+   "pass_rate_2": 100.0
+  },
+  "rust": {
+   "n": 1,
+   "pass_2": 1,
+   "pass_rate_2": 100.0
+  },
+  "go": {
+   "n": 1,
+   "pass_2": 1,
+   "pass_rate_2": 100.0
+  },
+  "python": {
+   "n": 1,
+   "pass_2": 1,
+   "pass_rate_2": 100.0
+  }
+ },
+ "arm": "obm_v4",
+ "model": "claude-haiku-5-5",
+ "token_cap": 3000000,
+ "tokens_used": 1243258,
+ "tokens_used_share": 0.414,
+ "stopped_by_token_cap": false,
+ "tokens_agent": 911656,
+ "tokens_reviews": 331602,
+ "tokens_breakdown": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 72880,
+  "cache_read_input_tokens": 809554,
+  "output_tokens": 29168
+ },
+ "tokens_reviews_breakdown": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 75901,
+  "cache_read_input_tokens": 228709,
+  "output_tokens": 26968
+ },
+ "api_cost_usd": 0.043,
+ "cadence_cost_usd": 0.005,
+ "turns": 39,
+ "runtime_seconds": 148.5,
+ "error": null,
+ "gate_refusals": 0,
+ "confine_denials": 1,
+ "compactions": 0,
+ "subagents_started": 0,
+ "skills_invoked": 4,
+ "pulse": 0,
+ "strategist": 0,
+ "aims": 0,
+ "controls": 0,
+ "method": 0,
+ "check": 0,
+ "diagnosis": 0,
+ "audit": 0,
+ "organizer": 1,
+ "escalation": 1,
+ "risk_event": 0
+}
