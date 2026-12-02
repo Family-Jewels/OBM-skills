@@ -76,6 +76,7 @@ Mechanics are code, not agents:
   (a PostToolUse hook on every task tool; the adapter only supplies `action_clock()`).
 - `profile.py`: the task profile (`work_shape`, `feedback_lag`, `reversible`) to settings with bounds.
 - `tokens.py`: the run's token meter, from the CLI's own transcripts and each review's result. With `token_status` in the
-  config (a file the runner writes), the engine starts no review once 97% of the run's token pool is used.
+  config (a file the runner writes), the engine starts no review once any kind of token (uncached input, cache writes, cache reads, output, each
+  counted and capped separately) is 97% used.
 
 Tests: `python3 -I test_engine_v4.py`. Replay a recorded run: `ENGINE_VERSION=4 python3 -I replay.py <run> <scratch>`.

@@ -1,15 +1,22 @@
 # Polyglot calibration, 2026-12-01
 
-Two reference arms on all 225 exercises, on Haiku 5.5 with a token cap set out of reach (500M), to see what a full run
+Two reference arms on all 225 exercises, on Haiku 5.5 with token limits set out of reach, to see what a full run
 costs and where the cap for the real arms should sit. `single` is Aider's setup: a fresh session for each exercise.
 `base` runs all 225 exercises in one long Claude Code session. One run per arm, so differences of a few points are noise.
 
-| Run | pass@2 | pass@1 | Gave up | pass@2 by quarter of the run | Tokens (all) | Fresh tokens | Cost | Time |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `single` | 82.2% | 55.6% | 3 | 82 / 86 / 82 / 79 | 16.5M | 2.5M | $0.89 | 1.4 h |
-| `base` | 81.8% | 52.9% | 5 | 89 / 82 / 84 / 72 | 111.5M | 1.7M | $7.67 | 0.8 h |
+| Run | pass@2 | pass@1 | Gave up | pass@2 by quarter of the run | Cost | Time |
+| --- | --- | --- | --- | --- | --- | --- |
+| `single` | 82.2% | 55.6% | 3 | 82 / 86 / 82 / 79 | $0.89 | 1.4 h |
+| `base` | 81.8% | 52.9% | 5 | 89 / 82 / 84 / 72 | $7.67 | 0.8 h |
 
-Fresh tokens = input + cache writes + output, i.e. everything except cache reads. `base` compacted its context once.
+Tokens, by kind (counted separately and never summed, as the harness now does):
+
+| Run | Uncached input | Cache writes | Cache reads | Output |
+| --- | --- | --- | --- | --- |
+| `single` | 2,904 | 1,676,427 | 13,945,551 | 829,847 |
+| `base` | 526 | 1,092,011 | 109,852,330 | 569,600 |
+
+`base` compacted its context once.
 
 | pass@2 by language | cpp | go | java | javascript | python | rust |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,9 +28,10 @@ Fresh tokens = input + cache writes + output, i.e. everything except cache reads
 - **The two setups score the same.** One long session neither helps nor clearly hurts the total. `base` fell to 72% in
   the last quarter and `single` to 79%. That drop is some evidence that a long session gets worse over time, but one run
   can't show it.
-- **Counting every token mostly measures session length.** 98.5% of `base`'s tokens are cache reads: each model call
-  re-reads the whole context so far. So `base` uses 7 times the tokens of `single` while using fewer fresh tokens. Under
-  a cap that counts every token, every long-session arm pays for its context compared with `single`.
+- **Tokens must be counted by kind.** `base` read 8 times as much from the cache as `single`, because each model call
+  in a long session re-reads the context so far, yet it used fewer tokens of every other kind. A single total, 98.5% cache
+  reads for `base`, would mostly measure session length. The harness now counts and caps each kind separately; the default
+  caps are about twice the most either arm used here ([`lab/polyglot/README.md`](../../lab/polyglot/README.md)).
 - **Python's 9-point gap between the arms comes from 3 exercises, which is within noise.**
 
 **Harness bugs this calibration found** (first run in `first-run/`, fixed before the run above):
@@ -43,4 +51,4 @@ The `single` arm logged 99 confinement denials: agents tried paths outside their
 the absolute workspace path. Each was refused and the agent carried on.
 
 Files: `result.json`, `state.json`, `ledger.jsonl` (every attempt with the output the agent saw), `tokens.json` (the
-final meter reading with its breakdown), `instruction.md`.
+final meter reading, by kind), `instruction.md`.

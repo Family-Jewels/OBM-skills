@@ -65,10 +65,10 @@ class Bench:
         s = self.st
         line = (f"{s['finished']} of {s['total']} exercises finished: {s['solved']} solved "
                 f"({s['solved_first']} on the first attempt), {s['finished'] - s['solved']} failed or given up.")
-        used, cap = tokens.read_status(self.token_status) if self.token_status else (None, None)
-        if used is not None and cap:  # every arm sees the same pacing information
-            line += (f" Tokens used: {tokens.fmt(used)} of {tokens.fmt(cap)} ({100 * used / cap:.0f}%); "
-                     "the run stops when they run out, and unfinished exercises score as failed.")
+        used, caps = tokens.read_status(self.token_status) if self.token_status else (None, None)
+        if used is not None and caps:  # every arm sees the same pacing information
+            line += (f" Tokens used: {tokens.line(used, caps)}. The run stops when any kind runs out, and unfinished "
+                     "exercises score as failed.")
         return line
 
     def over_note(self):

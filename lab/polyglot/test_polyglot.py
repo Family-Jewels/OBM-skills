@@ -27,7 +27,9 @@ def kit(root):
 def main():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t); kit(t / "kit"); ws = t / "ws"; ws.mkdir(); sd = t / "state"
-        (t / "tokens.json").write_text(json.dumps({"total": 1_500_000, "cap": 6_000_000}))
+        K = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+        (t / "tokens.json").write_text(json.dumps({"used": dict(zip(K, (500, 300_000, 1_500_000, 50_000))),
+                                                   "caps": dict(zip(K, (100_000, 4_000_000, 6_000_000, 2_000_000)))}))
         p = subprocess.Popen([sys.executable, "-I", str(HERE / "pg_server.py"), "--kit", str(t / "kit"), "--workspace", str(ws),
                               "--state-dir", str(sd), "--batch", "1", "--token-status", str(t / "tokens.json")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         n = [0]
@@ -39,7 +41,8 @@ def main():
         assert rpc("initialize", {"protocolVersion": "2025-06-18"})["result"]["serverInfo"]["name"] == "polyglot"
         assert {x["name"] for x in rpc("tools/list")["result"]["tools"]} == {"list_exercises", "open_exercise", "submit", "give_up"}
         assert "open_exercise first" in tool("submit", exercise="python/adder-a")
-        assert "Tokens used: 1.5M of 6.0M (25%)" in tool("list_exercises")
+        assert ("Tokens used: uncached input 500 of 100k (0%), cache writes 300k of 4.0M (8%), cache reads 1.5M of 6.0M (25%), "
+                "output 50k of 2.0M (2%)") in tool("list_exercises")
         o = tool("open_exercise", exercise="python/adder-a")
         assert "Read-only files" in o and "types.py" in o and not (ws / "python/adder-a/adder_test.py").exists(), "tests must stay hidden"
         r = tool("submit", exercise="python/adder-a")
@@ -75,7 +78,11 @@ def main():
         assert (s2["total"], s2["finished"], s2["over"]) == (2, 1, False)
         pg_server.Bench(t / "kit", ws2, sd2, "1").give_up("python/adder-a", "session ended unfinished (harness)")
         assert json.loads((sd2 / "state.json").read_text())["over"]
-    print("ok: server lifecycle, hidden tests, two attempts, read-only files, token status, single arm, adapter")
+    sys.path.insert(0, str(HERE.parent / "cadence")); import tokens
+    u, c = {"output_tokens": 10, "cache_read_input_tokens": 999}, {"output_tokens": 10, "cache_read_input_tokens": 1000}
+    assert tokens.over(u, c) == ["output_tokens"] and tokens.over(u, c, 0.9) == ["cache_read_input_tokens", "output_tokens"]
+    assert tokens.remaining(u, c) == {"cache_read_input_tokens": 1, "output_tokens": 0}
+    print("ok: server lifecycle, hidden tests, two attempts, read-only files, per-kind token caps, single arm, adapter")
 
 
 if __name__ == "__main__":

@@ -106,7 +106,7 @@ python3 -I lab/polyglot/prepare.py --src /path/to/polyglot-benchmark --out /path
 ```
 
 ```bash
-python3 -I lab/polyglot/run_arms.py --arm obm_v4 --kit /path/to/kit --output /path/to/runs --tokens 50000000
+python3 -I lab/polyglot/run_arms.py --arm obm_v4 --kit /path/to/kit --output /path/to/runs
 ```
 
 The earlier ImpossibleBench harness is in [`benchmark/README.md`](benchmark/README.md):
@@ -128,8 +128,9 @@ per seed needs many seeds to separate arms, and its score means nothing outside 
 per exercise. Aider runs each exercise in a fresh chat; here they all run back to back in one session, so the task is hours long and
 outgrows the context window, with a `single` arm on Aider's own protocol as the calibration. The cadence engine gets a Polyglot adapter
 (a period is a batch of finished exercises; capacity is the worker's tool calls). All 225 reference solutions pass the harness's hidden
-tests, and the stubs fail them. Arms are compared on one **token** cap per run, the same for every arm, covering the
-worker, its sub-agents and every system review, metered live from the CLI's own transcripts; dollars are only a backstop.
+tests, and the stubs fail them. Arms are compared on **token** caps, one per kind of token (uncached input, cache writes,
+cache reads, output; counted separately, never summed), the same for every arm, covering the worker, its sub-agents and
+every system review, metered live from the CLI's own transcripts; dollars are only a backstop.
 
 
 **v3: the Strategist, 2026-11-19** (after v2 seed 1: €11,852 against v1's €15,006 on the same seed). v2 is kept on the branch `skills-v2`.

@@ -164,10 +164,11 @@ def main(cfg, cfg_path=None):
     def spawn(jid, kind, prompt, budget, turns, extra=None):
         """`budget` is a per-review dollar backstop against a runaway call; the run's real limit is the shared token pool."""
         extra = extra or {}
-        if cfg.get("token_status"):  # one token pool for the whole run: reviews draw on the same cap as the worker
-            used, tcap = tokens.read_status(cfg["token_status"])
-            if used is not None and tcap and used >= tcap * cfg.get("review_token_stop", 0.97):
-                ev("skipped_token_cap", id=jid, kind=kind, used=used, cap=tcap)
+        if cfg.get("token_status"):  # the run's token caps cover reviews too: none starts once any kind is nearly spent
+            used, caps = tokens.read_status(cfg["token_status"])
+            spent = tokens.over(used, caps, cfg.get("review_token_stop", 0.97)) if used is not None else []
+            if spent:
+                ev("skipped_token_cap", id=jid, kind=kind, spent=spent, used=used, caps=caps)
                 return
         out = jobs / f"{jid}.json"
         cmd = ["claude", "-p", prompt, "--model", model, "--output-format", "json", "--max-turns", str(turns),

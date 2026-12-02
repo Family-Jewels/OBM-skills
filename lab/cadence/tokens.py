@@ -7,8 +7,9 @@ Sources, chosen because they are exact (checked against the CLI on 2026-12-01):
 - Review jobs: the JSON result of each `claude -p --output-format json --no-session-persistence` the cadence engine runs
   (<log>.jobs/*.json). Reviews have no Agent tool, so their result's usage is complete.
 
-Tokens counted: input + cache writes + cache reads + output, all of what the model processed. The breakdown is kept, so
-a run can be re-scored on another definition.
+Tokens are counted by kind, and the kinds are never added together: uncached input, cache writes, cache reads and output
+are different things, billed at different rates. Cache reads in particular are what a well-run long session should have
+most of, so a sum would mostly measure session length. Each kind has its own cap.
 
 The runner polls a Meter and writes the total to a status file (tokens.json) that the benchmark server and the engine
 read, so every part of a run sees the same count.
@@ -17,6 +18,8 @@ import json, time
 from pathlib import Path
 
 KINDS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+NAMES = {"input_tokens": "uncached input", "cache_creation_input_tokens": "cache writes",
+         "cache_read_input_tokens": "cache reads", "output_tokens": "output"}
 
 
 def _usage(u):
@@ -68,27 +71,42 @@ class Meter:
         self._scan_transcripts(); self._scan_jobs()
         agent = {k: sum(u[k] for u in self.msgs.values()) for k in KINDS}
         reviews = {k: sum(u[k] for u in self.jobs.values()) for k in KINDS}
-        total = sum(agent.values()) + sum(reviews.values())
-        return {"total": total, "agent": agent, "reviews": reviews, "agent_total": sum(agent.values()),
-                "reviews_total": sum(reviews.values()), "messages": len(self.msgs), "review_jobs": len(self.jobs)}
+        return {"used": {k: agent[k] + reviews[k] for k in KINDS}, "agent": agent, "reviews": reviews,
+                "messages": len(self.msgs), "review_jobs": len(self.jobs)}
 
 
-def write_status(path, reading, cap):
+def over(used, caps, frac=1.0):
+    """The kinds whose use has reached `frac` of their cap. A kind with no cap never runs out."""
+    return [k for k in KINDS if (caps or {}).get(k) and (used or {}).get(k, 0) >= caps[k] * frac]
+
+
+def remaining(used, caps):
+    """Tokens left of each capped kind."""
+    return {k: max(caps[k] - used.get(k, 0), 0) for k in KINDS if caps.get(k)}
+
+
+def write_status(path, reading, caps):
     """Atomic write of the status file the server and engine read."""
     p = Path(path)
     tmp = p.with_suffix(".tmp")
-    tmp.write_text(json.dumps({**reading, "cap": cap, "t": time.time()}))
+    tmp.write_text(json.dumps({**reading, "caps": caps, "t": time.time()}))
     tmp.replace(p)
 
 
 def read_status(path):
-    """(used, cap) from the status file, or (None, None) when there is none."""
+    """(used, caps), each a dict by kind, from the status file, or (None, None) when there is none."""
     try:
         s = json.loads(Path(path).read_text())
-        return s.get("total"), s.get("cap")
-    except (OSError, ValueError, TypeError):
+        return s["used"], s["caps"]
+    except (OSError, ValueError, TypeError, KeyError):
         return None, None
 
 
 def fmt(n):
     return f"{n / 1e6:.1f}M" if n >= 1e6 else f"{n / 1e3:.0f}k" if n >= 1e3 else str(n)
+
+
+def line(used, caps):
+    """'uncached input 3k of 100k (3%), cache writes ...': one entry a kind, never a sum."""
+    return ", ".join(f"{NAMES[k]} {fmt(used.get(k, 0))}" + (f" of {fmt(caps[k])} ({100 * used.get(k, 0) / caps[k]:.0f}%)" if caps.get(k) else "")
+                     for k in KINDS)

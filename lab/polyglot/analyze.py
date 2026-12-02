@@ -10,13 +10,28 @@ for d in sys.argv[1:]:
 if not rows:
     sys.exit("no result.json found")
 langs = sorted({l for r in rows for l in (r.get("by_language") or {})})
-print("| run | arm | pass@2 | pass@1 | finished | given up | quarters (pass@2) | tokens used / cap | of which reviews | cap hit | hours | compactions | error |")
-print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
-M = lambda x: f"{x / 1e6:.1f}M" if x else "—"
+K = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+
+
+def used(r):
+    """Tokens by kind; runs from before per-kind caps kept the same breakdown under other names."""
+    if isinstance(r.get("tokens_used"), dict):
+        return r["tokens_used"]
+    a, v = r.get("tokens_breakdown") or {}, r.get("tokens_reviews_breakdown") or {}
+    return {k: a.get(k, 0) + v.get(k, 0) for k in K}
+
+
+M = lambda x: f"{x / 1e6:.1f}M" if x >= 1e5 else f"{x / 1e3:.0f}k" if x >= 1e3 else str(x)
+print("Tokens by kind, never summed: used, with the cap after the slash when the run had one.\n")
+print("| run | arm | pass@2 | pass@1 | finished | given up | quarters (pass@2) | uncached input | cache writes | cache reads | output | cap hit | hours | compactions | error |")
+print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
 for r in sorted(rows, key=lambda r: (r["arm"], r["_dir"])):
     q = "/".join(f"{x:.0f}" for x in r.get("pass_rate_2_by_quarter") or []) or "—"
+    u, caps = used(r), r.get("token_caps") or {}
+    tk = " | ".join(M(u.get(k, 0)) + (f" / {M(caps[k])}" if caps.get(k) else "") for k in K)
+    hit = r.get("stopped_by_token_cap")
     print(f"| {r['_dir']} | {r['arm']} | {r['pass_rate_2']} | {r['pass_rate_1']} | {r['finished']}/{r['exercises']} | {r['given_up']} | "
-          f"{q} | {M(r.get('tokens_used'))} / {M(r.get('token_cap'))} | {M(r.get('tokens_reviews'))} | {'yes' if r.get('stopped_by_token_cap') else 'no'} | {round((r.get('runtime_seconds') or 0) / 3600, 2)} | {r.get('compactions')} | {r.get('error') or ''} |")
+          f"{q} | {tk} | {', '.join(hit) if isinstance(hit, list) else 'yes' if hit else 'no'} | {round((r.get('runtime_seconds') or 0) / 3600, 2)} | {r.get('compactions')} | {r.get('error') or ''} |")
 print("\n| arm | runs | mean pass@2 | sd | " + " | ".join(langs) + " |")
 print("| --- | --- | --- | --- | " + " | ".join("---" for _ in langs) + " |")
 for arm in sorted({r["arm"] for r in rows}):
