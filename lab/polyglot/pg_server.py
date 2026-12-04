@@ -117,9 +117,13 @@ class Bench:
         for f in it["solution"]:  # only the solution files cross over: the tests and build files are always the originals
             shutil.copy(src / f, run / f)
         t0 = time.time(); ok, out = pgtests.run(it["lang"], run)
-        e["attempts"] += 1; n = e["attempts"]
+        try:  # individual tests passed: the finer score beside exercises solved; never shown to the agent
+            tp, tn = pgtests.count(it["lang"], run, out)
+        except Exception:
+            tp, tn = None, None
+        e["attempts"] += 1; n = e["attempts"]; e["tests_passed"] = it.get("tests") if ok and it.get("tests") else tp
         self.log(event="attempt", id=it["id"], attempt=n, passed=ok, seconds=round(time.time() - t0, 1),
-                 output_tail=pgtests.tail(out, 15, 1500))
+                 tests_passed=tp, tests_run=tn, output_tail=pgtests.tail(out, 15, 1500))
         files = " ".join(f"{it['id']}/{f}" for f in it["solution"])
         if ok:
             e["status"] = "passed"; self._finish(e, first=(n == 1), solved=True)

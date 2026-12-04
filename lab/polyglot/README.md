@@ -67,7 +67,11 @@ Uncached input is tiny in Claude Code, so its cap is only a backstop. A flag set
 
 From the server's own ledger, which only the server writes, never from the agent's reports:
 
-- **pass@2** (Aider's headline score) and **pass@1**, overall and by language.
+- **Exercises solved** (pass@2, Aider's headline score) and **pass@1**, overall and by language.
+- **Individual tests passed**: every test of a solved exercise, plus the tests the last attempt passed on an unsolved one,
+  out of all 3,980 tests in the 225 exercises (each exercise's count comes from its reference solution; code that does not
+  build passes none). It shows partial progress that exercises solved hides. Counted by the server on every attempt from
+  each language's own test report, and never shown to the agent.
 - **Completion**: exercises finished, never opened, given up. An unfinished exercise scores as failed.
 - **Decay**: pass@2 in each quarter of the run, in the order exercises were finished. A long-horizon failure shows up as a
   falling line (later exercises worse than early ones), or as a run that stops early.
@@ -125,4 +129,5 @@ and plugin sync and refuses to start if the template carries any skill the arm s
 | `confine.py` | PreToolUse hook: file tools stay inside the workspace |
 | `stop_gate.py` | Stop hook for `obm_enf` and `obm_v4` |
 | `run_arms.py` | Runs one arm and scores it into `result.json` |
-| `analyze.py` | One table across runs |
+| `analyze.py` | One table across runs: workflow, exercises solved, individual tests passed, total tokens, uncached input + output; then the details |
+| `recount.py` | Individual tests passed for kits and runs made before the server counted them |

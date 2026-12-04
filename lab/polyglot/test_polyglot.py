@@ -20,7 +20,7 @@ def kit(root):
             (d / "adder.py").write_text("def add(a, b):\n    pass\n")
         (pub / "types.py").write_text("# read-only\n")
         (hid / "adder_test.py").write_text(TEST)
-        ex.append({"id": eid, "lang": "python", "name": name, "solution": ["adder.py"], "readonly": ["types.py"], "test": ["adder_test.py"]})
+        ex.append({"id": eid, "lang": "python", "name": name, "solution": ["adder.py"], "readonly": ["types.py"], "test": ["adder_test.py"], "tests": 1})
     (root / "manifest.json").write_text(json.dumps({"exercises": ex}))
 
 
@@ -59,6 +59,10 @@ def main():
         p.stdin.close(); p.wait(5)
         s = json.loads((sd / "state.json").read_text())
         assert (s["finished"], s["solved"], s["solved_first"], s["over"]) == (2, 1, 0, True)
+        sys.path.insert(0, str(HERE)); import pgtests
+        assert s["exercises"]["python/adder-b"]["tests_passed"] == 0 and s["exercises"]["python/adder-a"]["tests_passed"] == 1
+        items = json.loads((t / "kit/manifest.json").read_text())["exercises"]
+        assert pgtests.tests_score(items, s["exercises"]) == {"tests_passed": 1, "tests_total": 2}
         a = PolyglotState(sd / "state.json", total=2, batch=1)
         rd = a.read()
         assert rd["period"] == 2 and rd["over"] and rd["measures"]["solved"] == 1 and rd["measures"]["pass_rate"] == 50.0
@@ -82,7 +86,7 @@ def main():
     u, c = {"output_tokens": 10, "cache_read_input_tokens": 999}, {"output_tokens": 10, "cache_read_input_tokens": 1000}
     assert tokens.over(u, c) == ["output_tokens"] and tokens.over(u, c, 0.9) == ["cache_read_input_tokens", "output_tokens"]
     assert tokens.remaining(u, c) == {"cache_read_input_tokens": 1, "output_tokens": 0}
-    print("ok: server lifecycle, hidden tests, two attempts, read-only files, per-kind token caps, single arm, adapter")
+    print("ok: server lifecycle, hidden tests, two attempts, tests passed, read-only files, per-kind token caps, single arm, adapter")
 
 
 if __name__ == "__main__":

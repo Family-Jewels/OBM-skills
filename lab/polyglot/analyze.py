@@ -1,6 +1,7 @@
 """One table across Polyglot runs: every result.json under the given folders, grouped by arm.
 usage: python3 -I analyze.py <runs dir> [<runs dir> ...]"""
 import json, statistics, sys
+ARMS = ["single", "base", "native", "obm", "obm_enf", "obm_v4"]
 from pathlib import Path
 
 rows = []
@@ -21,8 +22,19 @@ def used(r):
     return {k: a.get(k, 0) + v.get(k, 0) for k in K}
 
 
+WORKFLOW = {"single": "Single · fresh session per exercise (Aider's protocol)", "base": "Base · one long session",
+            "native": "Native · plan mode, then /goal", "obm": "OBM · skills", "obm_enf": "OBM · skills + stop gate",
+            "obm_v4": "OBM · skills + cadence engine v4"}
+N = lambda x: f"{x:,}"
+print("| Workflow | Exercises solved | Individual tests passed | Total tokens | Uncached input + output |")
+print("| --- | ---: | ---: | ---: | ---: |")
+for r in sorted(rows, key=lambda r: (ARMS.index(r["arm"]) if r["arm"] in ARMS else 99, r["_dir"])):
+    u = used(r); tag = r["_dir"].split("-")[0][len(r["arm"]):]
+    tests = f"{N(r['tests_passed'])}/{N(r['tests_total'])}" if r.get("tests_total") else "—"
+    print(f"| {WORKFLOW.get(r['arm'], r['arm'])}{f' ({tag})' if tag else ''} | {r['solved']}/{r['exercises']} | {tests} | "
+          f"{N(sum(u.get(k, 0) for k in K))} | {N(u.get('input_tokens', 0) + u.get('output_tokens', 0))} |")
+print("\nDetails. Tokens by kind: used, with the cap after the slash when the run had one.\n")
 M = lambda x: f"{x / 1e6:.1f}M" if x >= 1e5 else f"{x / 1e3:.0f}k" if x >= 1e3 else str(x)
-print("Tokens by kind, never summed: used, with the cap after the slash when the run had one.\n")
 print("| run | arm | pass@2 | pass@1 | finished | given up | quarters (pass@2) | uncached input | cache writes | cache reads | output | cap hit | hours | compactions | error |")
 print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
 for r in sorted(rows, key=lambda r: (r["arm"], r["_dir"])):

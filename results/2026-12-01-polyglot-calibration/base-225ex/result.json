@@ -74,5 +74,8 @@
  "confine_denials": 0,
  "compactions": 1,
  "subagents_started": 0,
- "skills_invoked": 0
+ "skills_invoked": 0,
+ "tests_passed": 3651,
+ "tests_total": 3980,
+ "tests_recounted": "from the final workspace files, after the run; 1 exercise(s) edited after finishing scored 0: ['cpp/diamond']"
 }

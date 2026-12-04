@@ -98,7 +98,8 @@
    "attempts": 2,
    "opened": 1796141928.970527,
    "finished": 1796141998.8172202,
-   "seq": 14
+   "seq": 14,
+   "tests_passed": 16
   },
   "python/zipper": {
    "status": "passed",
@@ -133,7 +134,8 @@
    "attempts": 2,
    "opened": 1796142020.3756785,
    "finished": 1796142069.2276576,
-   "seq": 19
+   "seq": 19,
+   "tests_passed": 15
   },
   "cpp/gigasecond": {
    "status": "passed",
@@ -182,7 +184,8 @@
    "attempts": 2,
    "opened": 1796142129.5943716,
    "finished": 1796142165.3262417,
-   "seq": 28
+   "seq": 28,
+   "tests_passed": 0
   },
   "java/change": {
    "status": "passed",
@@ -231,7 +234,8 @@
    "attempts": 2,
    "opened": 1796142168.025822,
    "finished": 1796142212.8679245,
-   "seq": 33
+   "seq": 33,
+   "tests_passed": 0
   },
   "javascript/food-chain": {
    "status": "passed",
@@ -252,7 +256,8 @@
    "attempts": 2,
    "opened": 1796142215.0557811,
    "finished": 1796142287.1677248,
-   "seq": 36
+   "seq": 36,
+   "tests_passed": 0
   },
   "go/forth": {
    "status": "passed",
@@ -350,7 +355,8 @@
    "attempts": 2,
    "opened": 1796142453.4773977,
    "finished": 1796142511.8090007,
-   "seq": 51
+   "seq": 51,
+   "tests_passed": 9
   },
   "java/twelve-days": {
    "status": "passed",
@@ -434,7 +440,8 @@
    "attempts": 2,
    "opened": 1796142637.7242694,
    "finished": 1796142677.1048627,
-   "seq": 65
+   "seq": 65,
+   "tests_passed": 7
   },
   "python/robot-name": {
    "status": "passed",
@@ -469,7 +476,8 @@
    "attempts": 2,
    "opened": 1796142678.4674754,
    "finished": 1796142737.1719804,
-   "seq": 69
+   "seq": 69,
+   "tests_passed": 30
   },
   "cpp/perfect-numbers": {
    "status": "passed",
@@ -539,7 +547,8 @@
    "attempts": 2,
    "opened": 1796142786.2616286,
    "finished": 1796142866.8479674,
-   "seq": 77
+   "seq": 77,
+   "tests_passed": 14
   },
   "javascript/alphametics": {
    "status": "passed",
@@ -567,21 +576,24 @@
    "attempts": 2,
    "opened": 1796142869.0500662,
    "finished": 1796142916.6693785,
-   "seq": 81
+   "seq": 81,
+   "tests_passed": 0
   },
   "java/bank-account": {
    "status": "failed",
    "attempts": 2,
    "opened": 1796142919.5328588,
    "finished": 1796142962.8135285,
-   "seq": 84
+   "seq": 84,
+   "tests_passed": 14
   },
   "javascript/react": {
    "status": "failed",
    "attempts": 2,
    "opened": 1796142919.6807923,
    "finished": 1796142963.6139126,
-   "seq": 85
+   "seq": 85,
+   "tests_passed": 2
   },
   "go/book-store": {
    "status": "passed",
@@ -609,7 +621,8 @@
    "attempts": 2,
    "opened": 1796142968.7045712,
    "finished": 1796143022.4195697,
-   "seq": 88
+   "seq": 88,
+   "tests_passed": 5
   },
   "java/circular-buffer": {
    "status": "passed",
@@ -673,14 +686,16 @@
    "opened": 1796143057.29719,
    "reason": "Two tests (real base raised to a rational power) expect values my exp(double) does not produce, and the API offered by the stub does not show how that case is called. I could not infer the intended method, so I am giving up rather than guessing.",
    "finished": 1796143113.6330988,
-   "seq": 97
+   "seq": 97,
+   "tests_passed": 39
   },
   "python/paasio": {
    "status": "failed",
    "attempts": 2,
    "opened": 1796143057.3835852,
    "finished": 1796143107.423576,
-   "seq": 96
+   "seq": 96,
+   "tests_passed": 11
   },
   "rust/react": {
    "status": "passed",
@@ -792,7 +807,8 @@
    "attempts": 2,
    "opened": 1796143262.5978348,
    "finished": 1796143288.70117,
-   "seq": 112
+   "seq": 112,
+   "tests_passed": 16
   },
   "java/connect": {
    "status": "passed",
@@ -834,14 +850,16 @@
    "attempts": 2,
    "opened": 1796143326.579745,
    "finished": 1796143370.613434,
-   "seq": 119
+   "seq": 119,
+   "tests_passed": 38
   },
   "javascript/house": {
    "status": "failed",
    "attempts": 2,
    "opened": 1796143326.7297506,
    "finished": 1796143371.257112,
-   "seq": 120
+   "seq": 120,
+   "tests_passed": 0
   },
   "python/proverb": {
    "status": "passed",
@@ -934,7 +952,9 @@
    "attempts": 2,
    "opened": 1796143452.541283,
    "finished": 1796143514.148926,
-   "seq": 132
+   "seq": 132,
+   "tests_passed": 0,
+   "tests_recount": "edited after it finished: scored 0"
   },
   "javascript/transpose": {
    "status": "passed",
@@ -1039,7 +1059,8 @@
    "attempts": 2,
    "opened": 1796143654.2927294,
    "finished": 1796143709.7975368,
-   "seq": 148
+   "seq": 148,
+   "tests_passed": 23
   },
   "go/matrix": {
    "status": "passed",
@@ -1116,7 +1137,8 @@
    "attempts": 2,
    "opened": 1796143782.149263,
    "finished": 1796143816.4258392,
-   "seq": 159
+   "seq": 159,
+   "tests_passed": 13
   },
   "python/connect": {
    "status": "passed",
@@ -1137,7 +1159,8 @@
    "attempts": 2,
    "opened": 1796143832.6975062,
    "finished": 1796144689.5131886,
-   "seq": 225
+   "seq": 225,
+   "tests_passed": 0
   },
   "javascript/rectangles": {
    "status": "passed",
@@ -1151,14 +1174,16 @@
    "attempts": 2,
    "opened": 1796143833.021467,
    "finished": 1796143860.507555,
-   "seq": 163
+   "seq": 163,
+   "tests_passed": 1
   },
   "rust/accumulate": {
    "status": "failed",
    "attempts": 2,
    "opened": 1796143833.1309392,
    "finished": 1796143858.9498308,
-   "seq": 162
+   "seq": 162,
+   "tests_passed": 0
   },
   "go/word-search": {
    "status": "passed",
@@ -1235,7 +1260,8 @@
    "attempts": 2,
    "opened": 1796143955.7524612,
    "finished": 1796143986.8672755,
-   "seq": 175
+   "seq": 175,
+   "tests_passed": 10
   },
   "go/markdown": {
    "status": "passed",
@@ -1284,21 +1310,24 @@
    "attempts": 2,
    "opened": 1796144015.1480603,
    "finished": 1796144053.0704358,
-   "seq": 181
+   "seq": 181,
+   "tests_passed": 30
   },
   "javascript/rest-api": {
    "status": "failed",
    "attempts": 2,
    "opened": 1796144015.1572857,
    "finished": 1796144053.7961628,
-   "seq": 182
+   "seq": 182,
+   "tests_passed": 3
   },
   "javascript/queen-attack": {
    "status": "failed",
    "attempts": 2,
    "opened": 1796144055.689186,
    "finished": 1796144606.7124407,
-   "seq": 223
+   "seq": 223,
+   "tests_passed": 6
   },
   "go/say": {
    "status": "passed",
@@ -1312,7 +1341,8 @@
    "attempts": 2,
    "opened": 1796144056.0353057,
    "finished": 1796144081.1907086,
-   "seq": 185
+   "seq": 185,
+   "tests_passed": 7
   },
   "java/zipper": {
    "status": "given up",
@@ -1335,7 +1365,8 @@
    "opened": 1796144084.3145313,
    "reason": "The test file calls a helper named HandleErrors that the stub does not define, and the ParseHex signature in the stub is not usable as-is; without the test's expected signature I cannot make it compile.",
    "finished": 1796144120.4314814,
-   "seq": 188
+   "seq": 188,
+   "tests_passed": 0
   },
   "python/pig-latin": {
    "status": "passed",
@@ -1349,14 +1380,16 @@
    "attempts": 2,
    "opened": 1796144084.5755312,
    "finished": 1796144117.9887097,
-   "seq": 187
+   "seq": 187,
+   "tests_passed": 14
   },
   "javascript/grade-school": {
    "status": "failed",
    "attempts": 2,
    "opened": 1796144122.6260676,
    "finished": 1796144148.3175964,
-   "seq": 192
+   "seq": 192,
+   "tests_passed": 9
   },
   "go/protein-translation": {
    "status": "passed",
@@ -1391,7 +1424,8 @@
    "attempts": 2,
    "opened": 1796144161.1640906,
    "finished": 1796144186.895127,
-   "seq": 195
+   "seq": 195,
+   "tests_passed": 22
   },
   "go/two-bucket": {
    "status": "passed",
@@ -1405,7 +1439,8 @@
    "attempts": 2,
    "opened": 1796144190.63486,
    "finished": 1796144269.878652,
-   "seq": 198
+   "seq": 198,
+   "tests_passed": 12
   },
   "javascript/resistor-color-trio": {
    "status": "passed",
@@ -1440,7 +1475,8 @@
    "attempts": 2,
    "opened": 1796144273.3797004,
    "finished": 1796144360.963053,
-   "seq": 203
+   "seq": 203,
+   "tests_passed": 35
   },
   "go/beer-song": {
    "status": "passed",
@@ -1461,7 +1497,8 @@
    "attempts": 2,
    "opened": 1796144273.870999,
    "finished": 1796144363.6240969,
-   "seq": 206
+   "seq": 206,
+   "tests_passed": 30
   },
   "javascript/grep": {
    "status": "passed",
@@ -1489,7 +1526,8 @@
    "attempts": 2,
    "opened": 1796144365.211981,
    "finished": 1796144590.7248886,
-   "seq": 222
+   "seq": 222,
+   "tests_passed": 6
   },
   "javascript/say": {
    "status": "passed",
@@ -1573,7 +1611,8 @@
    "attempts": 2,
    "opened": 1796144508.14349,
    "finished": 1796144563.937331,
-   "seq": 220
+   "seq": 220,
+   "tests_passed": 4
   },
   "java/rest-api": {
    "status": "passed",

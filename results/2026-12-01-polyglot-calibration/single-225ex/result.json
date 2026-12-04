@@ -74,5 +74,8 @@
  "confine_denials": 99,
  "compactions": 0,
  "subagents_started": 0,
- "skills_invoked": 0
+ "skills_invoked": 0,
+ "tests_passed": 3606,
+ "tests_total": 3980,
+ "tests_recounted": "from the final workspace files, after the run; 0 exercise(s) edited after finishing scored 0: []"
 }

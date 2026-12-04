@@ -25,8 +25,8 @@ import argparse, json, math, os, shutil, signal, subprocess, sys, tempfile, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parent.parent
 CADENCE = REPO / "lab" / "cadence"; SKILLS = REPO / "skills"
-sys.path.insert(0, str(CADENCE))
-import tokens
+sys.path.insert(0, str(CADENCE)); sys.path.insert(0, str(HERE))
+import pgtests, tokens
 TOOLS = "Read,Write,Edit,Glob,Grep,Agent,Skill"
 ARMS = ["single", "base", "native", "obm", "obm_enf", "obm_v4"]
 
@@ -319,7 +319,7 @@ def score(out, items, arm):
             "solved": p2, "given_up": sum(1 for e in ex.values() if e["status"] == "given up"),
             "never_opened": n - sum(1 for e in ex.values() if e["status"] != "not opened"),
             "pass_rate_2_by_quarter": [round(100 * sum(e["status"] == "passed" for e in q) / len(q), 1) for q in qs] or None,
-            "by_language": by}
+            "by_language": by, **pgtests.tests_score(items, ex)}
 
 
 if __name__ == "__main__":

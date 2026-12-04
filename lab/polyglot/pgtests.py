@@ -3,7 +3,7 @@
 Every skipped or pending test is switched on at prepare time (unskip), so a run is always the whole suite. Test commands
 follow aider/benchmark (benchmark.py run_unit_tests, npm-test.sh, cpp-test.sh) with a 180 s limit.
 """
-import os, re, shutil, subprocess
+import json, os, re, shutil, subprocess
 from pathlib import Path
 
 TIMEOUT = 180
@@ -95,6 +95,60 @@ def run(lang, d, timeout=TIMEOUT):
     return ok, out
 
 
+def count(lang, d, out, timeout=TIMEOUT):
+    """(tests passed, tests run) for a run that has just finished in d, with its full output: the 'individual tests passed'
+    score beside exercises solved. Code that does not build runs no tests: (0, 0). The exercise's total comes from its
+    reference solution (manifest 'tests'), so a run that stopped early still counts against every test."""
+    num = lambda pat, text: sum(int(x) for x in re.findall(pat, text))
+    if lang == "python":  # pytest's last line: '6 failed, 3 passed in 0.03s'
+        last = next((l for l in reversed(out.splitlines()) if re.search(r" in [\d.]+s", l)), "")
+        p = num(r"(\d+) passed", last)
+        return p, p + num(r"(\d+) failed", last) + num(r"(\d+) errors?\b", last)
+    if lang == "javascript":  # 'Tests:       2 failed, 8 passed, 10 total'
+        last = next((l for l in reversed(out.splitlines()) if l.startswith("Tests:")), "")
+        p = num(r"(\d+) passed", last)
+        return p, p + num(r"(\d+) failed", last)  # not 'total', which includes tests the suite itself skips
+    if lang == "rust":  # one 'test result:' line per test binary
+        lines = "\n".join(l for l in out.splitlines() if l.startswith("test result:"))
+        p = num(r"(\d+) passed", lines)
+        return p, p + num(r"(\d+) failed", lines)
+    if lang == "cpp":  # Catch2: 'All tests passed (50 assertions in 50 test cases)' or 'test cases: 14 | 10 passed | 4 failed'
+        m = re.search(r"All tests passed \(\d+ assertions? in (\d+) test cases?\)", out)
+        if m:
+            return int(m.group(1)), int(m.group(1))
+        m = re.search(r"test cases:\s*(\d+)\s*\|\s*(\d+) passed", out)
+        if m:
+            return int(m.group(2)), int(m.group(1))
+        m = re.search(r"test cases:\s*(\d+)\s*\|\s*(\d+) failed", out)  # every test case failed
+        return (0, int(m.group(1))) if m else (0, 0)
+    if lang == "java":  # Gradle's JUnit XML reports
+        p = n = 0
+        for f in Path(d).glob("build/test-results/test/TEST-*.xml"):
+            a = dict(re.findall(r'(\w+)="([^"]*)"', re.search(r"<testsuite\b[^>]*>", f.read_text(errors="replace")).group(0)))
+            t = int(a.get("tests", 0)); n += t - int(a.get("skipped", 0))
+            p += t - int(a.get("failures", 0)) - int(a.get("errors", 0)) - int(a.get("skipped", 0))
+        return p, n
+    if lang == "go":  # the normal output names only failures, so count from a machine-readable rerun (the build is cached)
+        env = dict(os.environ); env.setdefault("GOFLAGS", "")
+        try:
+            r = subprocess.run(["go", "test", "-json", "-timeout", "150s", "./..."], cwd=d, env=env, capture_output=True,
+                               text=True, timeout=timeout)
+            lines = r.stdout.splitlines()
+        except subprocess.TimeoutExpired:
+            return 0, 0
+        res = {}
+        for l in lines:
+            try:
+                ev = json.loads(l)
+            except ValueError:
+                continue
+            if ev.get("Test") and ev.get("Action") in ("pass", "fail"):
+                res[ev["Test"]] = ev["Action"]
+        leaves = [t for t in res if not any(u.startswith(t + "/") for u in res)]  # subtests, not the tests that group them
+        return sum(res[t] == "pass" for t in leaves), len(leaves)
+    raise ValueError(lang)
+
+
 def tail(text, lines=50, chars=6000):
     """Aider truncates the test output it shows; keep the end, where the failures are summarised."""
     t = "\n".join(text.splitlines()[-lines:])
@@ -105,3 +159,12 @@ def fresh_copy(src, dst):
     if Path(dst).exists():
         shutil.rmtree(dst)
     shutil.copytree(src, dst, symlinks=True, ignore=shutil.ignore_patterns("node_modules", "build", "target", ".gradle"))
+
+
+def tests_score(items, ex):
+    """Individual tests passed: every test of a solved exercise, the last attempt's passes for an unsolved one."""
+    got = 0
+    for it in items:
+        e = ex.get(it["id"], {})
+        got += it.get("tests", 0) if e.get("status") == "passed" else min(e.get("tests_passed") or 0, it.get("tests", 0))
+    return {"tests_passed": got, "tests_total": sum(it.get("tests", 0) for it in items)}

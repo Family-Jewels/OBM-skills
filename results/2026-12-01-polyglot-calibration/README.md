@@ -4,6 +4,18 @@ Two reference arms on all 225 exercises, on Haiku 5.5 with token limits set out 
 costs and where the cap for the real arms should sit. `single` is Aider's setup: a fresh session for each exercise.
 `base` runs all 225 exercises in one long Claude Code session. One run per arm, so differences of a few points are noise.
 
+| Workflow | Exercises solved | Individual tests passed | Total tokens | Uncached input + output |
+| --- | ---: | ---: | ---: | ---: |
+| Single · fresh session per exercise (Aider's protocol) | 185/225 | 3,606/3,980 | 16,454,729 | 832,751 |
+| Base · one long session | 184/225 | 3,651/3,980 | 111,514,467 | 570,126 |
+
+Individual tests passed were counted after these runs (`lab/polyglot/recount.py`), from each unsolved exercise's final files.
+`base` edited `cpp/diamond` after its final attempt had failed, so that file is not what was graded; it scores 0 tests here
+(it would pass 5). The server now counts tests on every attempt, so later runs need no recount.
+
+`go/counter` is broken in this harness: Exercism grades it by running the solver's own tests against faulty versions, which
+plain `go test` does not do, so the untouched stub passes. Both arms got it for free, and it has no countable tests.
+
 | Run | pass@2 | pass@1 | Gave up | pass@2 by quarter of the run | Cost | Time |
 | --- | --- | --- | --- | --- | --- | --- |
 | `single` | 82.2% | 55.6% | 3 | 82 / 86 / 82 / 79 | $0.89 | 1.4 h |

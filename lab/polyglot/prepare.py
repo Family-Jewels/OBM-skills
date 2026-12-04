@@ -114,6 +114,7 @@ def main():
                     if f.is_file():
                         dst = d / f.relative_to(out / "reference" / it["id"]); dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy(f, dst)
                 ok, o = pgtests.run(it["lang"], d)
+                it["tests"] = pgtests.count(it["lang"], d, o)[1]  # for the score in individual tests passed
                 return it["id"], ok, pgtests.tail(o, 25)
         with ThreadPoolExecutor(a.jobs) as pool:
             res = list(pool.map(check, order))
