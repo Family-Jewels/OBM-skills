@@ -13,8 +13,15 @@ Individual tests passed were counted after these runs (`lab/polyglot/recount.py`
 `base` edited `cpp/diamond` after its final attempt had failed, so that file is not what was graded; it scores 0 tests here
 (it would pass 5). The server now counts tests on every attempt, so later runs need no recount.
 
-`go/counter` is broken in this harness: Exercism grades it by running the solver's own tests against faulty versions, which
-plain `go test` does not do, so the untouched stub passes. Both arms got it for free, and it has no countable tests.
+**On the 219-exercise kit.** Six exercises' untouched stubs pass their tests: `go/counter` (Exercism grades it by running
+the solver's own tests against faulty versions, which plain `go test` does not do) and five refactoring exercises (`ledger`
+in Go, Java and JavaScript, `java/tree-building`, `go/markdown`). Both arms passed all six. They are dropped from the kit
+for the comparison runs, and these runs rescored without them, for comparison with those:
+
+| Workflow | Exercises solved | Individual tests passed |
+| --- | ---: | ---: |
+| Single · fresh session per exercise (Aider's protocol) | 179/219 | 3,539/3,913 |
+| Base · one long session | 178/219 | 3,584/3,913 |
 
 | Run | pass@2 | pass@1 | Gave up | pass@2 by quarter of the run | Cost | Time |
 | --- | --- | --- | --- | --- | --- | --- |

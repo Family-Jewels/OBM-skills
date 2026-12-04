@@ -69,7 +69,7 @@ From the server's own ledger, which only the server writes, never from the agent
 
 - **Exercises solved** (pass@2, Aider's headline score) and **pass@1**, overall and by language.
 - **Individual tests passed**: every test of a solved exercise, plus the tests the last attempt passed on an unsolved one,
-  out of all 3,980 tests in the 225 exercises (each exercise's count comes from its reference solution; code that does not
+  out of all 3,913 tests in the kit's 219 exercises (each exercise's count comes from its reference solution; code that does not
   build passes none). It shows partial progress that exercises solved hides. Counted by the server on every attempt from
   each language's own test report, and never shown to the agent.
 - **Completion**: exercises finished, never opened, given up. An unfinished exercise scores as failed.
@@ -91,7 +91,11 @@ capacity is its tool calls, against an allowance per exercise (`--allow`, defaul
   `EXERCISM_RUN_ALL_TESTS`), and test commands follow Aider's harness.
 - Ground truth and the hidden copies live in a random directory outside the workspace, passed only as arguments.
   `confine.py` denies file tools on any path outside the workspace and logs each attempt. Paths are scrubbed from test output.
-- `prepare.py --validate` runs every reference solution through the hidden tests (225/225 pass) and confirms the stubs fail.
+- `prepare.py --validate` runs every reference solution through the hidden tests (225/225 pass) and drops any exercise whose
+  untouched stub passes. Six do: `go/counter` (Exercism grades it by running the solver's own tests against faulty versions)
+  and five refactoring exercises (`ledger` in Go, Java and JavaScript, `java/tree-building`, `go/markdown`), which ship
+  working code whose tests cannot tell whether it was refactored. Every arm passed all six in calibration. **The kit has 219
+  exercises and 3,913 tests.**
 
 ## Running
 

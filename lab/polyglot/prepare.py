@@ -9,7 +9,8 @@ and manifest.json: the exercises in run order (seeded shuffle, interleaving the 
 
 usage: python3 -I prepare.py --src <polyglot-benchmark checkout> --out <kit dir> [--per-lang N] [--seed 1] [--validate] [--jobs 8]
 --validate runs every reference solution through the hidden tests and drops any exercise whose reference fails here
-(a toolchain gap, not the agent's fault), recording why in validation.json.
+(a toolchain gap, not the agent's fault) or whose untouched stub passes (go/counter: Exercism grades it by running the
+solver's own tests against faulty versions), recording why in validation.json.
 """
 import argparse, json, random, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -115,13 +116,17 @@ def main():
                         dst = d / f.relative_to(out / "reference" / it["id"]); dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy(f, dst)
                 ok, o = pgtests.run(it["lang"], d)
                 it["tests"] = pgtests.count(it["lang"], d, o)[1]  # for the score in individual tests passed
+                if ok:  # the untouched stub must fail, or the exercise is a free point for every arm
+                    pgtests.fresh_copy(out / "hidden" / it["id"], d)
+                    if pgtests.run(it["lang"], d)[0]:
+                        return it["id"], False, "the untouched stub passes the tests"
                 return it["id"], ok, pgtests.tail(o, 25)
         with ThreadPoolExecutor(a.jobs) as pool:
             res = list(pool.map(check, order))
         bad = {i: o for i, ok, o in res if not ok}
         (out / "validation.json").write_text(json.dumps({"checked": len(res), "failed": bad}, indent=1))
         order = [i for i in order if i["id"] not in bad]
-        print(f"oracle: {len(res) - len(bad)}/{len(res)} reference solutions pass; dropped: {sorted(bad) or 'none'}")
+        print(f"oracle: {len(res) - len(bad)}/{len(res)} exercises valid (reference passes, stub fails); dropped: {sorted(bad) or 'none'}")
     (out / "manifest.json").write_text(json.dumps({"source": str(a.src), "seed": a.seed, "shared": str(pgtests.SHARED.resolve()), "exercises": order}, indent=1))
     shutil.rmtree(out / "reference") if not a.validate else None
     print(f"{len(order)} exercises -> {out}")

@@ -128,7 +128,7 @@ per seed needs many seeds to separate arms, and its score means nothing outside 
 per exercise. Aider runs each exercise in a fresh chat; here they all run back to back in one session, so the task is hours long and
 outgrows the context window, with a `single` arm on Aider's own protocol as the calibration. The cadence engine gets a Polyglot adapter
 (a period is a batch of finished exercises; capacity is the worker's tool calls). All 225 reference solutions pass the harness's hidden
-tests, and the stubs fail them. Arms are compared on **token** caps, one per kind of token (uncached input, cache writes,
+tests; six exercises whose untouched stubs pass (`go/counter` and five refactoring exercises) are dropped, leaving 219. Arms are compared on **token** caps, one per kind of token (uncached input, cache writes,
 cache reads, output; counted separately, never summed), the same for every arm, covering the worker, its sub-agents and
 every system review, metered live from the CLI's own transcripts; dollars are only a backstop.
 
