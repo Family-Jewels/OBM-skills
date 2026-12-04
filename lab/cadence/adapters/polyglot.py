@@ -52,24 +52,31 @@ class PolyglotState:
         s = self._state()
         if s is None:
             return None
-        ex = s.get("exercises", {}); fin = s.get("finished", 0); period = fin // self.batch
+        ex = s.get("exercises", {}); period = s.get("finished", 0) // self.batch
         lo, hi = (period - 1) * self.batch, period * self.batch
+        if s.get("over"):  # the last batch may be short: count it all
+            hi = float("inf")
         batch = [e for e in ex.values() if e.get("seq") and lo < e["seq"] <= hi]
+        # Every measure covers the same exercises: those in closed batches, never part of the batch in progress.
+        done = [e for e in ex.values() if e.get("seq") and e["seq"] <= hi]; fin = len(done)
+        solved = sum(e["status"] == "passed" for e in done)
+        first = sum(e["status"] == "passed" and e.get("attempts") == 1 for e in done)
+        gave = sum(e["status"] == "given up" for e in done)
         units = {}
         for eid, e in ex.items():
             u = units.setdefault(eid.split("/")[0], {"lang_solved": 0, "lang_finished": 0})
-            if e.get("seq"):
+            if e.get("seq") and e["seq"] <= hi:
                 u["lang_finished"] += 1; u["lang_solved"] += e["status"] == "passed"
         acts = self._actions()
         used = acts.get(str(period), 0)  # actions spent on the batch now in progress
         done_acts = sum(v for k, v in acts.items() if k != "_last" and int(k) < period) if period else 0
         pct = lambda n: round(100 * n / fin, 1) if fin else None
         return {"period": period, "over": bool(s.get("over")),
-                "measures": {"solved": s.get("solved", 0), "pass_rate": pct(s.get("solved", 0)),
-                             "first_try_rate": pct(s.get("solved_first", 0)),
+                "measures": {"solved": solved, "pass_rate": pct(solved),
+                             "first_try_rate": pct(first),
                              "solved_in_batch": sum(1 for e in batch if e["status"] == "passed"),
                              "actions_per_exercise": round(done_acts / fin, 1) if fin and done_acts else None,
-                             "given_up_share": pct(s.get("given_up", 0))},
+                             "given_up_share": pct(gave)},
                 "units": units,
                 "resources": {"worker actions (tool calls a batch)": {"used": used, "available": self.allow * self.batch}}}
 

@@ -1,0 +1,56 @@
+{"t": 1796393897.5983946, "period": 0, "event": "preflight", "problems": ["horizon too short for celeration; level charts only"], "window": {"w": 3, "n": 1, "ok": false, "why": "horizon 4 too short for celeration: a point of 3 leaves 1 points, fewer than 12"}, "profile": {"shape": "deliverables", "lag_points": 1, "reversible": false}, "config": {"strategy_every": 3, "method_gap": 3, "control_gap": 1, "risk_sweep_every": 1, "checker": "submissions", "checker_every": 2, "full_audits": 4}}
+{"t": 1796393897.5989952, "period": 0, "event": "escalation", "kind": "preflight", "text": "horizon too short for celeration; level charts only"}
+{"t": 1796393897.5990827, "period": 0, "event": "measure", "chart_signals": [], "progress": []}
+{"t": 1796393988.134438, "period": 1, "event": "measure", "chart_signals": [], "progress": []}
+{"t": 1796393988.1349766, "period": 1, "event": "started", "id": "A-001", "kind": "audit", "branch": "audit", "trigger": "1 of 4"}
+{"t": 1796393988.1353686, "period": 1, "event": "started", "id": "O-001", "kind": "organizer", "branch": "organization", "trigger": "1 of 4"}
+{"t": 1796394110.3040771, "period": 2, "event": "audit", "id": "A-001", "branch": "audit", "started_period": 1, "cost": 0.0117883, "turns": 14}
+{"t": 1796394110.3043427, "period": 2, "event": "request_new", "id": "REQ-001", "to": "designer", "key": "spec-aims-missing", "asked": 1}
+{"t": 1796394110.304352, "period": 2, "event": "request_new", "id": "REQ-002", "to": "designer", "key": "solved-definition", "asked": 1}
+{"t": 1796394110.3043568, "period": 2, "event": "request_new", "id": "REQ-003", "to": "controls", "key": "review-evidence", "asked": 1}
+{"t": 1796394110.3043597, "period": 2, "event": "request_new", "id": "REQ-004", "to": "strategist", "key": "first-try-aim", "asked": 1}
+{"t": 1796394110.3047552, "period": 2, "event": "organizer", "id": "O-001", "branch": "organization", "started_period": 1, "cost": 0.00376369, "turns": 8}
+{"t": 1796394110.3052514, "period": 2, "event": "measure", "chart_signals": [], "progress": []}
+{"t": 1796394110.3057199, "period": 2, "event": "started", "id": "C-001", "kind": "controls", "branch": "risk", "trigger": null}
+{"t": 1796394110.3061147, "period": 2, "event": "started", "id": "M-001", "kind": "method", "branch": "improvement", "trigger": null}
+{"t": 1796394110.3064175, "period": 2, "event": "started", "id": "A-002", "kind": "audit", "branch": "audit", "trigger": "2 of 4"}
+{"t": 1796394110.3066611, "period": 2, "event": "started", "id": "O-002", "kind": "organizer", "branch": "organization", "trigger": "2 of 4"}
+{"t": 1796394247.316685, "period": 3, "event": "controls", "id": "C-001", "branch": "risk", "started_period": 2, "cost": 0.01052388, "turns": 16}
+{"t": 1796394247.3169196, "period": 3, "event": "request_new", "id": "REQ-005", "to": "designer", "key": "review-evidence-path", "asked": 1}
+{"t": 1796394247.317356, "period": 3, "event": "request_done", "id": "REQ-003", "by": "C-001"}
+{"t": 1796394247.3174064, "period": 3, "event": "adopted", "id": "C-001", "branch": "risk"}
+{"t": 1796394247.317491, "period": 3, "event": "method", "id": "M-001", "branch": "improvement", "started_period": 2, "cost": 0.01697199, "turns": 17}
+{"t": 1796394247.317583, "period": 3, "event": "request_new", "id": "REQ-006", "to": "human", "key": "runnable-check", "asked": 1}
+{"t": 1796394247.3175886, "period": 3, "event": "request_new", "id": "REQ-007", "to": "human", "key": "exercise-scope", "asked": 1}
+{"t": 1796394247.3175912, "period": 3, "event": "request_new", "id": "REQ-008", "to": "human", "key": "metrics-solved-in-batch", "asked": 1}
+{"t": 1796394247.3177, "period": 3, "event": "request_done", "id": "REQ-001", "by": "M-001"}
+{"t": 1796394247.317705, "period": 3, "event": "request_open", "id": "REQ-002", "by": "M-001"}
+{"t": 1796394247.317813, "period": 3, "event": "adopted", "id": "M-001", "branch": "improvement"}
+{"t": 1796394247.3178892, "period": 3, "event": "audit", "id": "A-002", "branch": "audit", "started_period": 2, "cost": 0.013689520000000002, "turns": 18}
+{"t": 1796394247.3179874, "period": 3, "event": "request_reopened", "id": "REQ-001", "to": "designer", "key": "spec-aims-missing", "asked": 2}
+{"t": 1796394247.3179924, "period": 3, "event": "request_merged", "id": "REQ-004", "to": "strategist", "key": "first-try-aim", "asked": 2}
+{"t": 1796394247.3179958, "period": 3, "event": "request_merged", "id": "REQ-002", "to": "designer", "key": "solved-definition", "asked": 2}
+{"t": 1796394247.3179984, "period": 3, "event": "request_reopened", "id": "REQ-003", "to": "controls", "key": "review-evidence", "asked": 2}
+{"t": 1796394247.318585, "period": 3, "event": "organizer", "id": "O-002", "branch": "organization", "started_period": 2, "cost": 0.00410801, "turns": 7}
+{"t": 1796394247.3187666, "period": 3, "event": "config_change", "key": "strategy_every", "old": 3, "new": 2, "by": "O-002"}
+{"t": 1796394247.3192372, "period": 3, "event": "escalation", "kind": "config change", "text": "O-002 set strategy_every from 3 to 2 (swarm/audits/O-002.md)"}
+{"t": 1796394247.3192463, "period": 3, "event": "escalation", "kind": "request", "text": "REQ-006 to human (runnable-check): addressed to the human. \"The workspace has no test files and the worker has no action that runs code, so a pass cannot be checked by running it. Say whether a test runner exists for the six languages, or whether the check is \""}
+{"t": 1796394247.3192506, "period": 3, "event": "escalation", "kind": "request", "text": "REQ-007 to human (exercise-scope): addressed to the human. \"A-001 counted six exercise directories; the workspace now has eleven. Confirm the eleven are the scope of the goal.\""}
+{"t": 1796394247.3192534, "period": 3, "event": "escalation", "kind": "request", "text": "REQ-008 to human (metrics-solved-in-batch): addressed to the human. \"Batch 0/1 `solved_in_batch` in `metrics_system.md` conflicts with the cumulative `solved` column (see Facts). The system should recompute under the definition in `spec.md`.\""}
+{"t": 1796394247.3194842, "period": 3, "event": "measure", "chart_signals": [], "progress": []}
+{"t": 1796394247.3199518, "period": 3, "event": "started", "id": "A-003", "kind": "audit", "branch": "audit", "trigger": "3 of 4"}
+{"t": 1796394247.320257, "period": 3, "event": "started", "id": "O-003", "kind": "organizer", "branch": "organization", "trigger": "3 of 4"}
+{"t": 1796394377.8862169, "period": 4, "event": "audit", "id": "A-003", "branch": "audit", "started_period": 3, "cost": 0.026123940000000002, "turns": 26}
+{"t": 1796394377.8865583, "period": 4, "event": "request_new", "id": "REQ-009", "to": "controls", "key": "pass-rate-fell", "asked": 1}
+{"t": 1796394377.8865683, "period": 4, "event": "request_new", "id": "REQ-010", "to": "designer", "key": "m001-revert-due", "asked": 1}
+{"t": 1796394377.886573, "period": 4, "event": "request_new", "id": "REQ-011", "to": "designer", "key": "spec-ceiling-and-metric", "asked": 1}
+{"t": 1796394377.8865762, "period": 4, "event": "request_merged", "id": "REQ-007", "to": "human", "key": "exercise-scope", "asked": 2}
+{"t": 1796394377.8865793, "period": 4, "event": "request_merged", "id": "REQ-006", "to": "human", "key": "runnable-check", "asked": 2}
+{"t": 1796394377.8865814, "period": 4, "event": "request_merged", "id": "REQ-004", "to": "strategist", "key": "first-try-aim", "asked": 3}
+{"t": 1796394377.8865843, "period": 4, "event": "request_merged", "id": "REQ-005", "to": "designer", "key": "review-evidence-path", "asked": 2}
+{"t": 1796394377.886587, "period": 4, "event": "request_merged", "id": "REQ-003", "to": "controls", "key": "review-evidence", "asked": 3}
+{"t": 1796394377.8870318, "period": 4, "event": "fault", "key": "pass-rate-fell", "by": "A-003"}
+{"t": 1796394377.8872252, "period": 4, "event": "organizer", "id": "O-003", "branch": "organization", "started_period": 3, "cost": 0.004984, "turns": 6}
+{"t": 1796394377.8874626, "period": 4, "event": "escalation", "kind": "request", "text": "REQ-003 to controls (review-evidence): asked 3 times. \"Still open. Records required by the spec's done criterion 2 are absent at batch 3; the checker's review records should exist after two cycles.\""}
+{"t": 1796394377.8874693, "period": 4, "event": "escalation", "kind": "request", "text": "REQ-004 to strategist (first-try-aim): asked 3 times. \"Still open after two asks, and no strategist audit exists at batch 3. Set and hand over the first_try_rate aim (60 at batch 3) and the capacity split from the strategist, not the designer.\""}
+{"t": 1796394377.8881154, "period": 4, "event": "measure", "chart_signals": [], "progress": []}

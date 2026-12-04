@@ -67,6 +67,9 @@ def main():
         rd = a.read()
         assert rd["period"] == 2 and rd["over"] and rd["measures"]["solved"] == 1 and rd["measures"]["pass_rate"] == 50.0
         assert rd["units"]["python"] == {"lang_solved": 1, "lang_finished": 2}
+        mid = dict(s, over=False); (t / "mid.json").write_text(json.dumps(mid))  # mid-batch: no partial batch in any measure
+        rm = PolyglotState(t / "mid.json", total=10, batch=5).read()
+        assert rm["period"] == 0 and rm["measures"]["solved"] == 0 and rm["measures"]["pass_rate"] is None, rm["measures"]
         # the single arm: one exercise per session, the state still counts the whole run; the harness gives up from argv
         sd2 = t / "state2"; ws2 = t / "ws2"; ws2.mkdir()
         sys.path.insert(0, str(HERE)); import pg_server

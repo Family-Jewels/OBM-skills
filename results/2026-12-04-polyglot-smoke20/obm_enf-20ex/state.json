@@ -1,0 +1,173 @@
+{
+ "total": 20,
+ "batch": 5,
+ "exercises": {
+  "javascript/beer-song": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796393884.2166836,
+   "tests_passed": 8,
+   "finished": 1796393888.6473327,
+   "seq": 1
+  },
+  "rust/nucleotide-codons": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796393889.9726915,
+   "tests_passed": 11,
+   "finished": 1796393930.666587,
+   "seq": 2
+  },
+  "go/react": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796393906.0209687,
+   "tests_passed": 13,
+   "finished": 1796393931.0707238,
+   "seq": 3
+  },
+  "python/pov": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796393931.9501722,
+   "tests_passed": 15,
+   "finished": 1796393944.1453073,
+   "seq": 4
+  },
+  "cpp/sublist": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796393945.037792,
+   "tests_passed": 18,
+   "finished": 1796393962.7498708,
+   "seq": 5
+  },
+  "java/kindergarten-garden": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796393951.3482091,
+   "tests_passed": 17,
+   "finished": 1796393968.8499422,
+   "seq": 6
+  },
+  "cpp/yacht": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796393970.2914343,
+   "tests_passed": 29,
+   "finished": 1796393988.32871,
+   "seq": 7
+  },
+  "python/rest-api": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796393989.3230586,
+   "tests_passed": 9,
+   "finished": 1796394010.4108126,
+   "seq": 8
+  },
+  "java/mazy-mice": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796394011.6492424,
+   "tests_passed": 13,
+   "finished": 1796394043.8739824,
+   "seq": 9
+  },
+  "javascript/parallel-letter-frequency": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796394045.3591714,
+   "tests_passed": 13,
+   "finished": 1796394051.5658813,
+   "seq": 10
+  },
+  "go/robot-simulator": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796394052.5972607,
+   "tests_passed": 7,
+   "finished": 1796394719.2323432,
+   "seq": 11
+  },
+  "rust/simple-cipher": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796394397.2286193,
+   "tests_passed": 23,
+   "finished": 1796394724.1387765,
+   "seq": 12
+  },
+  "rust/pig-latin": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796394726.3443894,
+   "tests_passed": 22,
+   "finished": 1796394736.9265575,
+   "seq": 13
+  },
+  "javascript/variable-length-quantity": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796394738.1277404,
+   "tests_passed": 26,
+   "finished": 1796394743.3331707,
+   "seq": 14
+  },
+  "java/ocr-numbers": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796394744.4490378,
+   "tests_passed": 17,
+   "finished": 1796394762.6816382,
+   "seq": 15
+  },
+  "python/zipper": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796394763.627563,
+   "tests_passed": 14,
+   "finished": 1796394772.3836422,
+   "seq": 16
+  },
+  "cpp/grade-school": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796394773.4808857,
+   "tests_passed": 8,
+   "finished": 1796394788.6408257,
+   "seq": 17
+  },
+  "go/palindrome-products": {
+   "status": "failed",
+   "attempts": 2,
+   "opened": 1796394790.033207,
+   "tests_passed": 4,
+   "finished": 1796394801.9979856,
+   "seq": 18
+  },
+  "rust/scale-generator": {
+   "status": "passed",
+   "attempts": 2,
+   "opened": 1796394803.7323666,
+   "tests_passed": 17,
+   "finished": 1796394822.6467962,
+   "seq": 19
+  },
+  "cpp/gigasecond": {
+   "status": "passed",
+   "attempts": 1,
+   "opened": 1796394824.0174134,
+   "tests_passed": 5,
+   "finished": 1796394850.140329,
+   "seq": 20
+  }
+ },
+ "finished": 20,
+ "solved": 18,
+ "solved_first": 13,
+ "given_up": 0,
+ "over": true,
+ "started": 1796393873.1385672,
+ "period": 4
+}
