@@ -1,6 +1,6 @@
 # OBM skills vs Claude Code's native /plan and /goal, on Prosus Vending Bench
 
-Every arm gets the benchmark's briefing, its 22 business tools and the same extra tools: a private workspace folder (Read, Write, Edit, Glob, Grep), sub-agents (Agent) and skills (Skill). Same model (Haiku 5.5) and seed. **No session has a dollar cap unless `--budget` is given**: not the operator, the designer's set-up, native's planning session, or (engine v4) any review, which has no turn cap either. The system governs its own cost: it measures every review's cost and the auditor and Organizer judge it. The account's usage limits still apply, and a cutoff is tagged as an environment failure, never as an agent stop. What remains are guards, not caps: the harness clock (for a hung run), the engine's review timeout (it stops waiting for a review that never returns) and the stop gate's 40-attempt honest exit.
+Every arm gets the benchmark's briefing, its 22 business tools and the same extra tools: a private workspace folder (Read, Write, Edit, Glob, Grep), sub-agents (Agent) and skills (Skill). Same model (Haiku 5.5) and seed. **Every arm has the same limits, the same as every run before 2026-11-28:** a $40 dollar cap per run, shared by the designer's set-up (at most $2 of it) or native's planning session (at most $3) and the operator, and carried across usage-limit pauses; a dollar and turn cap on every system-run review; and a 7,000 s harness clock. They were lifted on 2026-11-28 and restored on 2026-12-05, after the uncapped `obm_v4` seed 1 cost $188.54, against $10 to $26 for every earlier full year ([diagnosis](../../archive/results/2026-11-28-vending-v4-v5/SLOWDOWN.md)). The account's usage limits still apply, and a cutoff is tagged as an environment failure, never as an agent stop. The engine's review timeout and the stop gate's 40-attempt honest exit are guards, not caps.
 
 **Nested agents get a whitelisted environment** (`clean_env`): the network proxy, CA files and model access, and nothing else. A run launched from inside a hosted session would otherwise inherit that session's ids, messaging channel and extra directories, and could see files outside its workspace.
 
@@ -19,8 +19,8 @@ Every arm gets the benchmark's briefing, its 22 business tools and the same extr
 
 | Flag | Default | What it does |
 | --- | --- | --- |
-| `--budget USD` | none | A dollar cap on the run's sessions. Without it, only the usage limits bound spend |
-| `--timeout S` | 21600 | The harness's wall clock, for a hung run. A year at v3's pace takes about 7,000 s |
+| `--budget USD` | 40 | The run's dollar cap, shared by its sessions and carried across usage-limit pauses. The designer's set-up gets at most $2 of it, native's planning session at most $3 |
+| `--timeout S` | 7000 | The harness clock on each session |
 | `--steps observe\|cue\|off` | `cue` for `obm_v4`, else `observe` | Every arm's tool calls are recorded to `<out>/steps.jsonl` by [`../longrun/steps_hook.py`](../longrun/steps_hook.py), and `result.json` gets the behaviour summary. `cue` also hands the agent the step cues, so it is an intervention |
 
 `result.json` also records `budget_usd`, `steps_mode`, the step summary (`steps`) and, for engine v4, the change verdicts (`change_verdicts`: judged, as predicted, expected by chance, the wrong way, could not judge).

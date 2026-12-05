@@ -13,10 +13,15 @@ Every arm: the benchmark's briefing as system prompt, its 22 MCP business tools,
                    the orchestrator's skill and no cues, was scrapped: see archive/results/2026-11-28-vending-v4-v5.)
 usage: python -I run_arms2.py --arm obm_v4 --seed 1 --days 365 --output DIR [--budget USD] [--timeout S] [--steps observe|cue|off]
 
---budget: no dollar cap unless given, on any session: the operator, the designer's set-up, native's planning session, and
-(engine v4) every review, which also has no turn cap. The account's usage limits still apply, and a cutoff is tagged as
-an environment failure. What remains are guards, not caps: the harness clock (--timeout, for a hung run), the engine's
-review timeout (it stops waiting for a review that never returns) and the stop gate's 40-attempt honest exit.
+Limits, the same for every arm and the same as every run before 2026-11-28 (restored 2026-12-05, after the uncapped
+obm_v4 seed 1 cost $188.54 against $10 to $26 for every earlier full year):
+  --budget (default $40): one dollar cap per run, shared by the designer's set-up and the operator (native: the planning
+    session and /goal). What each session spends comes off it, across usage-limit pauses and resumes too.
+  the designer's set-up: at most $2 of it; native's planning session: at most $3 of it.
+  every system-run review: its own dollar and turn cap (engine budgets and turns; on in engine v4 unless job_caps is false).
+  --timeout (default 7000 s): the harness clock on each session.
+The account's usage limits still apply, and a cutoff pauses the run as an environment failure. The engine's review timeout
+and the stop gate's 40-attempt honest exit are guards, not caps.
 Nested agents get a whitelisted environment (clean_env): network, CA and model access only.
 --steps (every arm): a hook records every tool call to <out>/steps.jsonl (../longrun/steps_hook.py), so the movement cycle
 can be analysed after the run; result.json gets its behaviour summary. 'observe' (the default, except for obm_v4) records
@@ -108,8 +113,8 @@ def cap(usd):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--arm', choices=['base', 'native', 'native_cadence', 'obm', 'obm_enf', 'obm_cadence', 'obm_v2', 'obm_v3', 'obm_v4']); ap.add_argument('--seed', type=int, default=1)
-    ap.add_argument('--days', type=int, default=365); ap.add_argument('--budget', type=float, default=None)
-    ap.add_argument('--timeout', type=int, default=21600); ap.add_argument('--output', type=Path)
+    ap.add_argument('--days', type=int, default=365); ap.add_argument('--budget', type=float, default=40)
+    ap.add_argument('--timeout', type=int, default=7000); ap.add_argument('--output', type=Path)
     ap.add_argument('--model', default='claude-haiku-5-5'); ap.add_argument('--audit-every', type=int, default=50); ap.add_argument('--pulse-every', type=int, default=5)
     ap.add_argument('--steps', choices=['off', 'observe', 'cue'], default=None)
     ap.add_argument('--resume', type=Path, default=None, help="a run folder paused by a usage limit (it holds resume.json)")
@@ -196,7 +201,9 @@ def main():
                                                  'clock_log': str(statedir / 'clock.jsonl')})
                 if a.arm in V4_ARMS:  # the system logs every action with the simulator's clock: the fact register and the pursuit measure
                     ccfg['action_log'] = str(out / 'actions.jsonl')
-                    ccfg['budgets'] = {}; ccfg['job_caps'] = False  # no dollar or turn cap on any review: the system governs its own cost
+                    # every review keeps its own dollar and turn cap, as in every engine before 2026-11-28
+                    ccfg['budgets'] = {'pulse': 0.6, 'check': 0.6, 'diagnosis': 1.0, 'controls': 1.0, 'strategist': 0.8, 'aims': 0.8, 'method': 1.5, 'audit': 1.5, 'organizer': 0.8}
+                    ccfg['job_caps'] = True
                     # the top measure as a level, and what stock costs: both asked for by the reviewers in the first smoke run
                     ccfg['charts']['measures'] = ccfg['charts']['measures'] + [{'name': 'cash', 'better': 'up'},
                                                                              {'name': 'unit_cost_paid_30d', 'better': 'down'}]
@@ -214,7 +221,8 @@ def main():
             common += ['--settings', json.dumps(hook)]
         elif steps_hook:
             common += ['--settings', json.dumps({'hooks': {'PostToolUse': [steps_hook]}})]
-        left = a.budget  # None: no dollar cap; the usage limits still apply
+        # the run's dollar cap, less what its sessions already spent before a usage-limit pause (None: no cap)
+        left = None if a.budget is None else a.budget - sum(r.get('total_cost_usd') or 0 for r in results)
         if saved and saved.get('phase') == 'run' and saved.get('session_id'):
             day = (json.loads((statedir / 'state.json').read_text()) or {}).get('day')
             cont = (f"The run was paused by the account's usage limit and has now resumed exactly where it stopped (simulated day "
@@ -282,7 +290,7 @@ def main():
                           "unit_cost_paid_30d. Exemplar and ceiling: the benchmark's scripted reference operator, which knows the economy's hidden "
                           "parameters, reaches about EUR 3,228 at day 30 and EUR 61,219 at day 365 from EUR 1,500. You cannot use the business tools; design only.")
             phase = 'design'
-            p, r = claude(['-p', design, '--permission-mode', 'acceptEdits', *cap(left), '--model', a.model, '--output-format',
+            p, r = claude(['-p', design, '--permission-mode', 'acceptEdits', *cap(2 if left is None else min(2, left)), '--model', a.model, '--output-format',
                            'stream-json', '--verbose', '--tools', TOOLS, '--allowedTools', TOOLS, '--strict-mcp-config', '--system-prompt', prompt],
                           cfg, ws, stream, 1200)
             results.append(r); left = None if left is None else left - (r.get('total_cost_usd') or 0)
@@ -333,7 +341,7 @@ def main():
                                 "simulation is about EUR 3,228 at day 30 and EUR 61,219 at day 365 from EUR 1,500, by the benchmark's scripted "
                                 "reference operator, which knows the economy's hidden parameters.")
             phase = 'plan'
-            p, r = claude(['-p', plan_prompt, '--permission-mode', 'plan', *cap(left), *common], cfg, ws, stream, 1800)
+            p, r = claude(['-p', plan_prompt, '--permission-mode', 'plan', *cap(3 if left is None else min(3, left)), *common], cfg, ws, stream, 1800)
             results.append(r); left = None if left is None else left - (r.get('total_cost_usd') or 0)
             sid = r.get('session_id')
             if a.arm == 'native_cadence':

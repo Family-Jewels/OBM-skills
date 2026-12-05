@@ -181,7 +181,7 @@ def main(cfg, cfg_path=None):
         cmd = ["claude", "-p", prompt, "--model", model, "--output-format", "json",
                "--tools", "Read,Write,Edit,Glob,Grep,Skill", "--allowedTools", "Read,Write,Edit,Glob,Grep,Skill", "--strict-mcp-config",
                "--permission-mode", "acceptEdits", "--no-session-persistence"]
-        if cfg.get("job_caps"):  # off unless configured: no turn or dollar cap on a review; its cost is measured and reviewed instead
+        if cfg.get("job_caps", True):  # every review has a turn and a dollar cap unless the configuration turns them off
             cmd += ["--max-turns", str(turns)] + (["--max-budget-usd", str(budget)] if budget is not None else [])
         shell = " ".join("'" + c.replace("'", "'\\''") + "'" for c in cmd) + f" > '{out}.tmp' 2>/dev/null; mv '{out}.tmp' '{out}'"
         if cfg.get("dry_run"):
