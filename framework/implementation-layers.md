@@ -146,7 +146,7 @@ Untested, so not adopted (the project's practice is to test a change before adop
 - **Expiry on handoff notes** (protocol 2.1).
 - **A four-arm test** of the layers on one long task: no skills and no enforcement; skills only; enforcement only; both. It answers the question the two A/B pilots could not: how much of any gain comes from the instructions and how much from the harness. In progress.
 
-Tested on 2026-11-13 ([results](../results/2026-11-13-proposals-and-stop-gate)):
+Tested on 2026-11-13 ([results](../archive/results/2026-11-13-proposals-and-stop-gate)):
 
 - **Proportional intervention**: a small gain on Haiku 5.5 (7.7 against 7.0 of 8). Candidate to adopt.
 - **A computable floor for risk tiers**: worse than judgment (6.8 against 8.0 of 8); it over-rated a test-only task. Not adopted.

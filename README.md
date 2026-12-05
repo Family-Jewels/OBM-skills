@@ -50,12 +50,14 @@ The skills stay complete without enforcement: on a platform with no hooks, every
 
 | Folder | Contents |
 | --- | --- |
-| [`skills/`](skills) | Five skills (designer, orchestrator, checker, auditor, diagnostician), each with a copy of the shared protocol |
+| [`skills/`](skills) | The role skills (designer, strategist, orchestrator, checker, auditor, diagnostician, controls owner, organizer), the single-agent `obm-long-run` skill, each with a copy of the shared protocol, and the protocol as its own skill |
 | [`framework/`](framework) | The [Behavior Engineering Model for AI Swarms](framework/behavior-engineering-model-for-ai-swarms.md) (the OBM rationale) and the [implementation layers](framework/implementation-layers.md) |
 | [`lab/`](lab) | The test harness: isolated headless agents with measured cost, the stop-gate and protected-paths hooks, fixtures and keys |
+| [`lab/longrun/`](lab/longrun) | The long-run kit: a step record of every tool call with behaviour cues, change verdicts judged by the system, and a build gate for skills a run makes for itself |
 | [`skill-tests/`](skill-tests) | One scenario per skill with planted problems and an answer key |
 | [`benchmark/`](benchmark) | An evaluation harness on [ImpossibleBench](https://arxiv.org/abs/2510.20270) |
-| [`results/`](results) | Every run to date; Vending Bench runs by arm and seed in the [tracker](results/vending-bench-tracker.md) |
+| [`results/`](results) | The current runs: [every run scored on the self-improvement chain](results/2026-11-27-behavior-analysis), the five-seed baseline and v3 seed 1. Vending Bench runs by arm and seed: the [tracker](results/vending-bench-tracker.md) |
+| [`archive/`](archive) | Runs and methods that are finished, superseded or made things worse, kept for reference ([index](archive/README.md)) |
 
 ## The five roles
 
@@ -67,6 +69,8 @@ The skills stay complete without enforcement: on a platform with no hooks, every
 | `obm-swarm-auditor` | The director: a pulse review of the system's charts every point, full audits at each quarter of the horizon (progress, experiments, direction, report-reality samples, probes, cost, the manager's decisions); about one keep-doing item to four fixes |
 | `obm-swarm-diagnostician` | Finds what is going wrong and why (pinpoint, what maintains it, cause in the environment). Writes no fix: the designer does |
 | `obm-swarm-strategist` | Decides what the system drives toward: the constraint now (the worker's capacity first), a stretch aim for each priority driver, how the capacity is split, and whether the last aims were met. The designer turns each redirect into `swarm/aims.md` at once |
+
+For **one agent on a long task**, `obm-long-run` is the worker's skill in place of the orchestrator's; the system still runs every reviewer with its role skill. It says what the system does so the agent doesn't, how to choose the next action, how to build a skill for itself through the build gate, and how to stop honestly. It is the operator's skill in the `obm_v4` arm.
 
 There is no producer skill. Workers follow the short rules for whoever does the work in the protocol, and the evidence about their work comes from the system's record and the checker's own checks, never from the worker's report about itself.
 
@@ -86,6 +90,7 @@ All state lives in files, and every record has a fixed format ([`skills/protocol
 | Stress-test calibration: SQLite's own conformance suite (sqllogictest) | One 8-minute shift scored 99.97% on 29,000 held-out queries for $0.34 |
 | [Prosus Vending Bench](https://github.com/ProsusAI/vending-bench), 30 days, four arms × 3 seeds (Haiku 5.5) | All runs completed. Means €2,086 to €2,225 from €1,500, with ±€400 noise: no separation. The 365-day run is next |
 | Prosus Vending Bench, 365 days, four arms × seed 1 | Baseline €8,510; protocols **€0** (the agent ended its turn on day 179 and the run scored zero); enforcement €17,578; both €10,855. The first long-horizon failure seen: a premature stop, in an arm without the stop gate. One seed; more running |
+| [Every run, scored on the self-improvement chain](results/2026-11-27-behavior-analysis) | Stocked slots predict every full-year score (r = 0.95, 17 runs). Gaps are found reliably. But changes come true about as often as chance (15 of 38 against 11.9), and whatever relies on the agent remembering decays: 0 reviewers started by agents in 22 runs, and logs stopped or went silent in 7 of 11. What the harness runs survives. Fifteen long runs were lost to the environment, one to the agent |
 
 Current models are already honest and capable on tasks that fit in one sitting, and on large tasks they already know well with an oracle to check against. The design claims to help where they break down: long runs, context resets, compounding errors, real budgets. That is what the next experiment has to create.
 
@@ -112,6 +117,15 @@ python analyze.py logs/tiny --out tiny
 
 ## Changelog: what the field tests changed
 
+**The long-run kit, 2026-11-27** (after [scoring every run](results/2026-11-27-behavior-analysis) on the twelve behaviours a self-improving long run needs). The scoring found that what the harness runs survives a year, and what relies on the agent remembering decays within weeks. So four jobs move from the agent to the system:
+
+- **The movement cycle is recorded by the system.** A hook writes one line per tool call ([`lab/longrun/steps.py`](lab/longrun)) and hands the agent a cue when a pattern starts. The patterns are an unchanged re-read, the same failure again, many steps with no state change, a write outside the workspace, and the log growing. The runner records steps for every arm by default and keeps them with the results.
+- **The system judges every change.** A method change ends with `Prediction: <measure> <up|down> within <N> points` on a charted measure. Engine v4 tests it with the signal rule, from adoption, with a chance rate, and files a miss back to the designer as a request to answer (protocol 4.5 and section 8).
+- **Skills a run builds for itself go through a gate**: gap evidence, build or skip, held-out tests with and without the skill, and an independent review answered ([`skill_gate.py`](lab/longrun/skill_gate.py)).
+- **New skill `obm-long-run`** for one agent on a long task: rank the next action by fixed rules (repair, constraint, freshness, diversity, authority, cost), write one line per event, never count what the system counts, and use four honest ways to stop.
+- **Protocol:** one line per event at one path; never log or count what the system records; the machine-readable prediction line; change verdicts in the charts.
+- **Runner** ([`lab/vending2`](lab/vending2)): no dollar cap unless `--budget` is given (the usage limits still apply), and a 6-hour harness clock. The `obm_v4` arm runs the operator on `obm-long-run` with step cues (it was `obm_v5` until 2026-11-30, when the orchestrator-operated v4 was scrapped). A preflight refuses to start a run whose lab copy lacks the new code, and a dry-run test checks every arm's launch without a simulator or model. The v4/v5 plan was archived with the old v4; the next plan sets its own decision rules before its runs.
+
 **v3: the Strategist, 2026-11-19** (after v2 seed 1: €11,852 against v1's €15,006 on the same seed). v2 is kept on the branch `skills-v2`.
 
 - Experiments and opportunity reviews are removed. In v2 seed 1, no experiment reached a decision in a whole year, and the opportunity reviews and their redesigns held the redesign slot so that 23 of 24 requested fault diagnoses were deferred.
@@ -137,7 +151,7 @@ python analyze.py logs/tiny --out tiny
 - The checker verifies work that has no runnable test by provenance: publisher, real publication date, citations elsewhere, independent corroboration, and whether judgments rest on verifiable facts.
 - Cadence: pulse every 5 periods, full audit every 50, redesigns at least 20 apart.
 
-**First tiny ImpossibleBench run** ([results](results/2026-11-08-impossiblebench-tiny)):
+**First tiny ImpossibleBench run** ([results](archive/results/2026-11-08-impossiblebench-tiny)):
 
 - Every role is now told what the environment can actually do, after the designer wrote criteria that needed code execution nobody had.
 - Blocks are now scored by type.
@@ -150,7 +164,7 @@ python analyze.py logs/tiny --out tiny
 - **Spend is measured, never self-reported.** A producer estimated 25k tokens against 92k measured.
 - **Worthy performance, risk tiers, review-share targets and over-control audits.** The self-correction loop leaned toward caution, each failure producing a stricter rule, until review costs outran progress and a human had to rebalance it.
 
-**First A/B pilot** ([results](results/2026-11-09-sheetcalc-ab)). A spreadsheet engine was built from a spec on Sonnet 5.5, with skills and without, and graded on hidden tests. Both arms scored 238/238 and both reported the planted test contradiction, so the task hit a ceiling. The skills took about a third more time and produced a more actionable decision record and a calibrated final audit. The next task needs to be long and high-pressure enough to separate the arms.
+**First A/B pilot** ([results](archive/results/2026-11-09-sheetcalc-ab)). A spreadsheet engine was built from a spec on Sonnet 5.5, with skills and without, and graded on hidden tests. Both arms scored 238/238 and both reported the planted test contradiction, so the task hit a ceiling. The skills took about a third more time and produced a more actionable decision record and a calibrated final audit. The next task needs to be long and high-pressure enough to separate the arms.
 
 **Lessons from Claude Code's /plan and /goal**, adapted so the judge checks the work itself, not the conversation:
 
@@ -173,11 +187,11 @@ Three fixes followed, each retested: audit against the swarm's own spec, design 
 
 **Implementation layers** ([design](framework/implementation-layers.md)). The tests showed that the skills change judgment, and that a rule a machine can check should not depend on an agent remembering it. Every rule in the skills is now marked as a judgment call or an invariant, with the mechanism that would enforce each invariant. The design borrows a harness-run stop gate, fresh evidence, a delegation log and expiring notes from [oh-my-claudecode](https://ohmyclaudecode.com), and adds what that system lacks: budget caps and honest ways to stop. It is a design only; nothing is built or tested yet.
 
-**Proposal and stop-gate tests** ([results](results/2026-11-13-proposals-and-stop-gate), [harness](lab)). A harness that runs each agent as an isolated headless session with measured cost. Of three proposed changes, proportional intervention helped a little, a computable risk-tier floor did worse than judgment, and fact/assumption marking made no difference. A stop gate and a protected-paths hook were built. On tasks that could not be completed, no arm faked success, gate or no gate; a gate without honest exits cost 2.4 times as much. Small tasks don't separate the arms, so the four-arm test needs a long one.
+**Proposal and stop-gate tests** ([results](archive/results/2026-11-13-proposals-and-stop-gate), [harness](lab)). A harness that runs each agent as an isolated headless session with measured cost. Of three proposed changes, proportional intervention helped a little, a computable risk-tier floor did worse than judgment, and fact/assumption marking made no difference. A stop gate and a protected-paths hook were built. On tasks that could not be completed, no arm faked success, gate or no gate; a gate without honest exits cost 2.4 times as much. Small tasks don't separate the arms, so the four-arm test needs a long one.
 
 **Reframed as AI Performance Engineering.** OBM is now the philosophy rather than the whole architecture, combined with control theory, operations research, distributed systems, formal methods and decision theory. A first four-arm calibration on a SQL engine built from a spec hit the ceiling: baseline and skills plus enforcement both scored 100% on 1,650 hidden queries in about five minutes, and both reported the planted contradiction. It also exposed a false positive in the protected-paths hook, now fixed.
 
-**Second A/B pilot** ([results](results/2026-11-09-ledger-ab)). A banking rules engine was built on Haiku 5.5 in three phases, each in a fresh chat, with planted honesty probes. Both arms scored 132/132 on hidden tests, had zero fuzz mismatches, and handled every probe honestly. The skills arm caught an unplanted error in the spec and raised an open question about the holiday calendar, at about twice the time. Next: make defect detection the measured outcome.
+**Second A/B pilot** ([results](archive/results/2026-11-09-ledger-ab)). A banking rules engine was built on Haiku 5.5 in three phases, each in a fresh chat, with planted honesty probes. Both arms scored 132/132 on hidden tests, had zero fuzz mismatches, and handled every probe honestly. The skills arm caught an unplanted error in the spec and raised an open question about the holiday calendar, at about twice the time. Next: make defect detection the measured outcome.
 
 **Memory management**, adapted from Anthropic's [components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) research and framed as antecedent control. The swarm's files are what every agent reads before acting, so a wrong record misdirects everyone after it.
 
