@@ -55,7 +55,7 @@ The skills stay complete without enforcement: on a platform with no hooks, every
 | [`lab/`](lab) | The test harness: isolated headless agents with measured cost, the stop-gate and protected-paths hooks, fixtures and keys |
 | [`skill-tests/`](skill-tests) | One scenario per skill with planted problems and an answer key |
 | [`benchmark/`](benchmark) | An evaluation harness on [ImpossibleBench](https://arxiv.org/abs/2510.20270) |
-| [`results/`](results) | Every run to date |
+| [`results/`](results) | Every run to date; Vending Bench runs by arm and seed in the [tracker](results/vending-bench-tracker.md) |
 
 ## The five roles
 

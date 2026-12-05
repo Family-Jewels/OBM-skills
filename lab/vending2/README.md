@@ -11,6 +11,8 @@ Every arm gets the benchmark's briefing, its 22 business tools and the same extr
 
 Each run also records stocked slots per day (to catch targets acting as a ceiling) and revenue by quarter (to catch drift). Smoke-tested on 5 simulated days: all four arms completed, the OBM arms loaded the skills and built `swarm/`, and the native arm planned and then ran under `/goal`.
 
+Every run so far, by arm and seed, with the gaps: [`results/vending-bench-tracker.md`](../../results/vending-bench-tracker.md).
+
 ## Planned, not built or run: `icm`
 
 Logged 2026-12-05, to come back to once the current arms are finished. Not in `run_arms2.py`.
