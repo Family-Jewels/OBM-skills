@@ -8,6 +8,8 @@ Engineering the conditions under which AI agents work reliably on long tasks, fo
 
 Agents that run long tasks on their own drift, stop early, fake success, stall and overspend. This project treats those as failures of the system the agent works in, not only of the model, and builds that system: skills that carry the management practices, a harness that enforces what must never depend on an agent's memory, and experiments that test whether either one helps.
 
+**Change of approach under discussion:** [Designing for how AI works](framework/designing-for-how-ai-works.md) proposes replacing the human-shaped roles with a design built on how models actually behave, from the evidence of the runs so far.
+
 **Status: early research.** The skills, the enforcement hooks and the test harness work. No efficacy claim is made yet: on every task tried so far, current models were already good enough that the arms tied. The next experiment needs a task hard and long enough to make agents fail.
 
 ## The approach: one philosophy, five engineering disciplines
